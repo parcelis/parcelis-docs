@@ -11,6 +11,9 @@ balance for active and notice-period leases. The income tables also include sche
 schedule, so you can review upcoming charges before a lease begins. Unpaid invoices due in the future are marked
 **Upcoming**. Scheduled leases without saved invoices do not appear as invoice rows.
 
+Security deposit invoices appear in the invoice table. Outstanding deposits count toward balances, and net
+income payments exclude deposit receipts.
+
 Use the search field to find income records by property, unit, or lease status.
 
 Select **Filters** to narrow income by **Property** and optionally **Unit**, then select **Apply Filters**.
@@ -41,6 +44,8 @@ enter its name. You can edit the description for this
 invoice. The form shows the subtotal, paid amount, and balance due before the invoice is created. Manage reusable
 item names and descriptions in
 **Settings → Invoicing**. Saved invoices keep a copy of the item and description as entered.
+The catalog starts with **Rent** and **Security Deposit**. Enter the deposit in **Lease terms** when creating
+a lease to track it separately from rent income.
 
 If you change any field or add a charge line, closing the drawer with **X**, **Cancel**, an outside click, or **Escape**
 shows **Your changes will not be saved.** Select **Keep Editing** to retain all entered values, or **Discard** to close
@@ -63,7 +68,8 @@ paid preserve its settlement details. The total cannot be reduced below the amou
 
 Use **Record payment** to add the first payment, or **Add payment** when the invoice already has a payment. A fully
 paid invoice is marked **PAID**; invoices with a remaining balance are shown as open, overdue, or partially paid as
-appropriate. Use **Add note** to attach internal notes to the invoice. **Delete** permanently removes an invoice and
+appropriate. Select **E-Check** to record an electronic check payment you have already received.
+Use **Add note** to attach internal notes to the invoice. **Delete** permanently removes an invoice and
 its charge lines. Delete is disabled for invoices with payment history, including invoices whose
 payments have all been reversed. Hover over **Delete** or move keyboard focus to the button
 to see a tooltip explaining why deletion is unavailable. Reversing a payment preserves its history and does not make

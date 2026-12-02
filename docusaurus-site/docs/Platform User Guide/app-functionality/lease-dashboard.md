@@ -16,24 +16,29 @@ so it does not change occupancy or operating metrics. Restoring a lease returns 
 1. Select **Lease** in the page header.
 2. Choose an available property unit. Parcelis immediately creates a draft lease, which is also visible on the
    Lease dashboard with a **Draft** status.
-3. Add residents, monthly rent, deposit, billing responsibility, term dates, and the configured rent invoice item. Changes save automatically while
-   you work.
+3. Add residents, monthly rent, the security deposit amount, and billing responsibility. In **Lease terms**,
+   set the term dates and rent invoice item. Enter a due date for each deposit. Joint billing creates one
+   shared deposit for all residents. Individual billing creates a deposit for each resident with a positive share.
+   Select **Already collected** to record the payer, amount, payment date, and method. Recording a payment
+   requires Invoices Edit permission. You can enter a smaller amount if the lease allows partial payments.
+   Changes save automatically while you work.
 4. Leaving the wizard preserves the draft. **Lease** always opens a fresh property/unit selection screen.
    To continue saved work, select **Resume draft** under **Unfinished leases** on the dashboard. Drafts show their
    property, unit, and last update, even before residents have been added. **Discard** permanently deletes a draft
    after confirmation.
    Selecting a unit with an unfinished lease offers **Resume draft**, **Discard and start new**, or
    **Choose another unit**. Discarding requires permission to delete leases.
-5. Review the lease details and planned rent invoice count, total, due dates, and amounts. The security deposit
-   appears separately. Then select **Finalize lease**.
+5. Review the planned rent and deposit invoices, including each deposit due date and amount collected.
+   Select **Finalize lease**.
 
 A lease starting on or before the current date in the organization's timezone becomes **Active**. A later start date becomes **Scheduled**
 and does not count as current occupancy until activation. Parcelis checks the unit's lease dates before completing
 the draft. Completing it creates the full rent invoice schedule for a fixed term spanning at most 120 calendar months,
 or the first 12 calendar months for a month-to-month lease. A fixed term spanning more than 120 months cannot be
 finalized. Scheduled leases receive their invoices at finalization; activation does not create another schedule.
-Partial first and last months are prorated. Security deposits are not included in these rent invoices, and
-completing a lease does not collect payments.
+Partial first and last months are prorated. The wizard creates separate **Security deposit** invoices.
+A deposit with no payment stays outstanding. A recorded payment reduces its balance, and a full payment
+marks it paid. These entries record money already received.
 The rent item name and default description are copied into each generated invoice. Manage the organization catalog in
 **Settings → Invoicing**. Use `{month}` and `{year}` in a charge's default description to include each invoice's
 billing period, for example, "Monthly rent for January 2027." Later catalog edits do not change saved invoices.
