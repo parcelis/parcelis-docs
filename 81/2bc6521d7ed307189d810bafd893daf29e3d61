@@ -1,0 +1,21 @@
+"docusaurus-site/docs/Platform User Guide/app-functionality/income-dashboard.md"
+  s_c7d22cb83223b4::t_17e2dbedc75b6c 14-16,47-48,71-72
+"docusaurus-site/docs/Platform User Guide/app-functionality/lease-dashboard.md"
+  s_c7d22cb83223b4::t_bc7e7b2ae9ce83 19-24,31-32,39-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "812bc6521d7ed307189d810bafd893daf29e3d61",
+  "prompts": {},
+  "sessions": {
+    "s_c7d22cb83223b4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2388e-c15c-7821-95e4-74bc4096eec9",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "scoobs-mystery-bytes <15992407+scoobs-mystery-bytes@users.noreply.github.com>"
+    }
+  }
+}
