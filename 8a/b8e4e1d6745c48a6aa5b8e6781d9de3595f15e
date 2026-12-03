@@ -1,0 +1,37 @@
+"docusaurus-site/docs/Platform User Guide/app-functionality/property-details.md"
+  s_a8c5021b3c6cbf::t_ba5c392b252af3 13
+"docusaurus-site/docs/Platform User Guide/app-functionality/manage-a-property.md"
+  s_a8c5021b3c6cbf::t_ba5c392b252af3 11
+docusaurus-site/static/openapi/parcelis.openapi.json
+  s_a8c5021b3c6cbf::t_ba5c392b252af3 98-137,305-306,508-539,543-546,731-732
+docusaurus-site/docs/api/properties-create.RequestSchema.json
+  s_a8c5021b3c6cbf::t_a8b4f9eebc16b6 1
+docusaurus-site/docs/api/properties-by-id.StatusCodes.json
+  s_a8c5021b3c6cbf::t_a8b4f9eebc16b6 1
+"docusaurus-site/docs/Platform User Guide/getting-started/portfolio-dashboard.md"
+  s_a8c5021b3c6cbf::t_ba5c392b252af3 9,11
+docusaurus-site/docs/api/properties-update.RequestSchema.json
+  s_a8c5021b3c6cbf::t_a8b4f9eebc16b6 1
+"docusaurus-site/docs/Platform User Guide/app-functionality/property-directory.md"
+  s_a8c5021b3c6cbf::t_ba5c392b252af3 10
+docusaurus-site/docs/api/properties-list.StatusCodes.json
+  s_a8c5021b3c6cbf::t_a8b4f9eebc16b6 1
+"docusaurus-site/docs/Platform User Guide/app-functionality/add-a-property.md"
+  s_a8c5021b3c6cbf::t_ba5c392b252af3 12-13,31,36,42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8ab8e4e1d6745c48a6aa5b8e6781d9de3595f15e",
+  "prompts": {},
+  "sessions": {
+    "s_a8c5021b3c6cbf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2395a-54ac-7570-ba26-9307b61d14f6",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "scoobs-mystery-bytes <15992407+scoobs-mystery-bytes@users.noreply.github.com>"
+    }
+  }
+}
