@@ -60,7 +60,7 @@ fails, your values remain available to edit or retry, and closing still requires
 Select an invoice identifier to open its details. The property rail groups invoices by property and unit, making it
 easy to move between related invoices.
 
-Use **Edit invoice** to change the due date or charge lines. You can add and remove charge lines, but an invoice
+Voided invoices cannot be edited. For other invoices, use **Edit invoice** to change the due date or charge lines. You can add and remove charge lines, but an invoice
 always requires at least one line. The edit form shows the existing paid amount and balance so you can review the
 effect of the changes before saving. If an increase leaves a previously paid invoice with a balance, its paid
 settlement details are cleared; recorded payments and their history remain intact. Edits that leave the invoice fully

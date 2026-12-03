@@ -46,6 +46,18 @@ creates that account, and seed reruns leave existing passwords in place.
 `pnpm dev` runs the web app, API, and React Email previews with hot reload. Docker provides nginx,
 PostgreSQL, pgAdmin, MinIO, and the one-time MinIO initialization job.
 
+To start only the worker when PostgreSQL and Redis are already running:
+
+```bash
+pnpm --filter @parcelis/jobs --filter @parcelis/email build
+pnpm --filter @parcelis/worker dev:fixed
+```
+
+The worker command loads the application repository's root `.env`; existing environment
+variables take precedence. After pulling schema changes, run `pnpm db:deploy` and
+`pnpm db:generate` before starting the worker. A missing-table error means the local
+database may be behind the checked-in migrations; do not reset it to resolve that error.
+
 Documentation is maintained and deployed separately in [parcelis/parcelis-docs](https://github.com/parcelis/parcelis-docs). `pnpm dev` does not start a documentation server. Legacy application `/docs` links redirect to the hosted site.
 
 ## Local URLs

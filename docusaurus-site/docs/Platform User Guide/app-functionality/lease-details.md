@@ -6,6 +6,23 @@ Open a lease detail page by selecting a lease from the **Leases** dashboard.
 
 On mobile, header actions collapse into the **Actions** menu. On larger screens, primary actions appear beside the menu.
 
+**Renew Lease**, **Notes**, and **Terminate** open the same drawers as the
+[Leases dashboard row actions](./lease-dashboard.md#listing-row-actions).
+The desktop Renew Lease button uses the same renewal drawer.
+
+**Edit Lease** retains the detail page's amendment workflow; the listing's Edit Lease
+action changes payment and continuation settings. **Edit Tenants** uses the same
+amendment drawer from both pages, including an effective date and invoice preview.
+Submitted changes refresh the affected lease records.
+
+Actions remain subject to their lease and note permissions. Renewal requires
+**Leases → Create** and **Leases → Edit** and is unavailable for month-to-month
+leases, leases without an end date, or fixed leases configured to continue month to month,
+unless a linked renewal already exists. Notes requires both **Leases → View** and
+**Lease Notes → View**. Archive, unarchive, deletion, and lifecycle retry retain their
+existing controls. Damage reports are not available.
+
+
 ## Summary
 
 The summary header shows the property, unit, lease term, and current lease status. A lease without an end date is

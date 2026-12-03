@@ -50,5 +50,9 @@ lease-derived Active or Past status.
 
 ## Delete a Tenant
 
-Select **Actions → Delete Tenant** on the detail page only when the tenant should be permanently removed. Parcelis asks for confirmation and deletes
-the tenant record and associated lease history. This action cannot be undone.
+Select **Actions → Delete Tenant** on the detail page only when the tenant should be
+permanently removed. Parcelis asks for confirmation. This action cannot be undone.
+
+Tenants with payment history and the last current or scheduled resident of a finalized
+lease cannot be deleted. Finalized lease records are preserved; only drafts left without
+residents are removed. Archive the tenant instead when their history must remain available.
