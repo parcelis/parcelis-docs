@@ -1,0 +1,19 @@
+"docusaurus-site/docs/Platform User Guide/app-functionality/property-directory.md"
+  s_a8c5021b3c6cbf::t_9a309dc525786d 24-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "18994d90daec11790e16f2a7d04a444218b0ac25",
+  "prompts": {},
+  "sessions": {
+    "s_a8c5021b3c6cbf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2395a-54ac-7570-ba26-9307b61d14f6",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "scoobs-mystery-bytes <15992407+scoobs-mystery-bytes@users.noreply.github.com>"
+    }
+  }
+}
