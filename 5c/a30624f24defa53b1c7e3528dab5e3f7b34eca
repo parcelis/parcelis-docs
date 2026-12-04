@@ -1,0 +1,21 @@
+"docusaurus-site/docs/Platform User Guide/navigation-and-preferences/profile.md"
+  s_39874fea75f30d::t_fb93bb8fdc5921 8-22
+"docusaurus-site/docs/Platform User Guide/navigation-and-preferences/users.md"
+  s_39874fea75f30d::t_fb93bb8fdc5921 5-6,14-16,21-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5ca30624f24defa53b1c7e3528dab5e3f7b34eca",
+  "prompts": {},
+  "sessions": {
+    "s_39874fea75f30d": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "7cdfd0ad-a162-449a-b2a6-32368a2cf9ef",
+        "model": "unknown"
+      },
+      "human_author": "scoobs-mystery-bytes <15992407+scoobs-mystery-bytes@users.noreply.github.com>"
+    }
+  }
+}
