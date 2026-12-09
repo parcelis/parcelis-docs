@@ -76,6 +76,13 @@ access to supported organization REST operations without granular scopes. Read
 [API Authentication](../../API%20Reference/api-authentication.md) for access details, Bruno and curl
 setup, and troubleshooting.
 
+### Connected accounts and online invoice payments
+
+Open **Settings → Invoicing → Connected Accounts** to configure payment gateways for invoice checkout.
+Organizations can connect a PayPal gateway, manage its credentials, refresh onboarding status, and archive or delete the gateway.
+
+For deployment prerequisites and webhook requirements, see [PayPal Invoice Payments](../../Deployment/paypal-invoice-payments.md).
+
 ### Webhooks
 
 Organization owners and administrators can configure one webhook per organization.
