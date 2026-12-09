@@ -129,12 +129,12 @@
                             "description": "Number of unarchived units with an active or notice lease. Null when occupancy is unavailable."
                           }
                         },
-                        "additionalProperties": {},
                         "required": [
                           "unitCount",
                           "actualUnitCount",
                           "occupiedUnits"
-                        ]
+                        ],
+                        "additionalProperties": {}
                       }
                     }
                   },
@@ -323,7 +323,7 @@
                         "marketRateCents": {
                           "type": "integer",
                           "minimum": 0,
-                          "maximum": 9007199254740991
+                          "maximum": 2147483647
                         },
                         "unitType": {
                           "type": "string",
@@ -371,6 +371,15 @@
                         "unitType"
                       ]
                     }
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "active",
+                      "maintenance",
+                      "leasing"
+                    ],
+                    "description": "Manually managed operational status. Defaults to active on creation; omitted updates preserve the current status. Use archive/unarchive operations for archived properties."
                   }
                 },
                 "required": [
@@ -484,28 +493,6 @@
                         {
                           "type": "object",
                           "properties": {
-                            "unitStatuses": {
-                              "type": "array",
-                              "items": {
-                                "anyOf": [
-                                  {
-                                    "type": "string",
-                                    "const": "vacant"
-                                  },
-                                  {
-                                    "type": "string",
-                                    "enum": [
-                                      "draft",
-                                      "scheduled",
-                                      "active",
-                                      "notice",
-                                      "ended"
-                                    ]
-                                  }
-                                ]
-                              },
-                              "description": "Unit status values available for filtering."
-                            },
                             "unitCount": {
                               "type": "integer",
                               "minimum": 0,
@@ -537,13 +524,35 @@
                                 }
                               ],
                               "description": "Number of unarchived units with an active or notice lease. Null when occupancy is unavailable."
+                            },
+                            "unitStatuses": {
+                              "type": "array",
+                              "items": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "const": "vacant"
+                                  },
+                                  {
+                                    "type": "string",
+                                    "enum": [
+                                      "draft",
+                                      "scheduled",
+                                      "active",
+                                      "notice",
+                                      "ended"
+                                    ]
+                                  }
+                                ]
+                              },
+                              "description": "Unit status values available for filtering."
                             }
                           },
                           "required": [
-                            "unitStatuses",
                             "unitCount",
                             "actualUnitCount",
-                            "occupiedUnits"
+                            "occupiedUnits",
+                            "unitStatuses"
                           ],
                           "additionalProperties": {}
                         },
@@ -749,7 +758,7 @@
                         "marketRateCents": {
                           "type": "integer",
                           "minimum": 0,
-                          "maximum": 9007199254740991
+                          "maximum": 2147483647
                         },
                         "unitType": {
                           "type": "string",
@@ -797,6 +806,15 @@
                         "unitType"
                       ]
                     }
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "active",
+                      "maintenance",
+                      "leasing"
+                    ],
+                    "description": "Manually managed operational status. Defaults to active on creation; omitted updates preserve the current status. Use archive/unarchive operations for archived properties."
                   }
                 },
                 "required": [
@@ -2525,6 +2543,19 @@
               "exclusiveMinimum": 0,
               "maximum": 9007199254740991
             }
+          },
+          {
+            "in": "query",
+            "name": "archived",
+            "schema": {
+              "default": "active",
+              "type": "string",
+              "enum": [
+                "active",
+                "archived",
+                "all"
+              ]
+            }
           }
         ],
         "responses": {
@@ -2629,7 +2660,7 @@
                   "marketRateCents": {
                     "type": "integer",
                     "minimum": 0,
-                    "maximum": 9007199254740991
+                    "maximum": 2147483647
                   },
                   "unitType": {
                     "type": "string",
@@ -2891,7 +2922,7 @@
                   "marketRateCents": {
                     "type": "integer",
                     "minimum": 0,
-                    "maximum": 9007199254740991
+                    "maximum": 2147483647
                   },
                   "unitType": {
                     "type": "string",
@@ -3096,6 +3127,182 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/error.NOT_FOUND"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/units/{id}/archive": {
+      "post": {
+        "operationId": "units-archive",
+        "tags": [
+          "Units"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": {}
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/units/{id}/reactivate": {
+      "post": {
+        "operationId": "units-reactivate",
+        "tags": [
+          "Units"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": {}
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
                 }
               }
             }

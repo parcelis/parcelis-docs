@@ -237,6 +237,18 @@ const sidebar: SidebarsConfig = {
           label: "units-delete",
           className: "api-method delete",
         },
+        {
+          type: "doc",
+          id: "api/units-archive",
+          label: "units-archive",
+          className: "api-method post",
+        },
+        {
+          type: "doc",
+          id: "api/units-reactivate",
+          label: "units-reactivate",
+          className: "api-method post",
+        },
       ],
     },
   ],

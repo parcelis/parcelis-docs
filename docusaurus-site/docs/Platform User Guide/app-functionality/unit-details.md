@@ -70,3 +70,26 @@ Use **Add Unit** to add another unit card to the property. New units must have a
 ## Remove a Unit
 
 Use the trash action on a unit card to remove it from the property. Parcelis asks for confirmation before removing the unit from the edit form.
+
+## Archive or Restore a Unit
+
+With **Units → Archive** permission, select **Actions → Archive Unit** and confirm.
+The unit leaves the default property unit list and new lease selectors. On the property page,
+use **Unit archive status → Archived units** or **All units** to find it again.
+Open the unit and select **Actions → Unarchive Unit**, then confirm to restore it.
+
+Archiving does not terminate active or scheduled leases, cancel invoices, remove debt,
+or delete maintenance requests or notes. Existing obligations continue, and the unit detail
+page remains available. New leases and renewals cannot be assigned to an archived unit.
+A lease draft whose unit was archived cannot be saved or finalized until the unit is restored.
+Restoring a unit does not change its leases or bypass existing lease overlap checks.
+
+Operational unit counts and occupancy exclude archived units. Planned property capacity,
+lease history, rent, and receivables remain intact. The **All Units** menu shows active units
+and retains the current unit when viewing an archived record.
+
+## Delete a Unit
+
+With **Units → Delete** permission, select **Actions → Delete Unit** and confirm.
+Deletion is allowed only when the unit has no lease, invoice, maintenance, or note history.
+Archive a unit with history instead of deleting it.
