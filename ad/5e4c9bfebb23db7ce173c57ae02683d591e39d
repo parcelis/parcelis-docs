@@ -1,0 +1,23 @@
+docusaurus-site/sidebars.ts
+  s_9244c779316567::t_c0d96564bc66b7 102
+docusaurus-site/docs/Deployment/paypal-invoice-payments.md
+  s_9244c779316567::t_2a3899f2bafeab 1-80
+"docusaurus-site/docs/Platform User Guide/navigation-and-preferences/organization-settings.md"
+  s_9244c779316567::t_4bb8addd0b676e 79-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ad5e4c9bfebb23db7ce173c57ae02683d591e39d",
+  "prompts": {},
+  "sessions": {
+    "s_9244c779316567": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "a773051b-2fe4-41d5-bf6e-6ee196f14087",
+        "model": "unknown"
+      },
+      "human_author": "scoobs-mystery-bytes <15992407+scoobs-mystery-bytes@users.noreply.github.com>"
+    }
+  }
+}
