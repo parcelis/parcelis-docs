@@ -60,7 +60,7 @@ Select the property or unit to open its corresponding detail page.
 
 ## Associated Tenants
 
-The Associated Tenants card lists the current residents of the lease. Select a tenant to open their lease record in a drawer.
+The Associated Tenants card lists the current residents of the lease. Select a tenant to open their tenant profile, or select **Preview** to open their lease record in a drawer.
 
 For a shared lease, each tenant card also lists the other **Co-tenants**. Select a co-tenant's name to open
 their tenant profile. The tenant lease record drawer shows everyone assigned to the selected lease,

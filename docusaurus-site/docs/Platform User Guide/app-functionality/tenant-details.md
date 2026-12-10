@@ -33,7 +33,7 @@ The Collection card summarizes current and past-due invoices and collected rent 
 
 ## Lease History
 
-Lease History lists each property, unit, lease term, monthly rent, and lease status. Select a property name to open
+Lease History lists each lease identifier, property, unit, lease term, monthly rent, and lease status. Select a lease identifier to open its lease detail page, or select a property name to open
 its property detail page.
 
 For a shared lease, the row also lists every associated tenant, including the tenant whose profile you are viewing.
