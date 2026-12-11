@@ -15,6 +15,10 @@ Set `NEXTAUTH_URL` to the public Parcelis origin. Live mode requires HTTPS. In s
 
 Configure credentials for each organization in **Settings → Invoicing → Connected Accounts**. Select **Add Gateway**, then choose **PayPal**. Enter the mode, client ID, client secret, partner merchant ID, partner attribution ID, and webhook ID from the same PayPal app. Leave the secret blank when editing to keep the saved value.
 
+In **Connection**, enter a **Friendly name** to label the gateway in Parcelis. Clear the field and save to restore the default PayPal label. In **Settings**, choose which payment methods to offer. You can turn off PayPal wallet funding and still offer eligible Venmo or card payments.
+
+An invoice needs at least one eligible payment method to create a payment link or start a new payment from an existing link. For example, enabling only Venmo makes online payment available for eligible USD invoices.
+
 Register the webhook URL shown in the drawer in your PayPal app and subscribe to these events:
 
 - `MERCHANT.ONBOARDING.COMPLETED`
