@@ -128,6 +128,7 @@ const sidebars: SidebarsConfig = {
       "items": [
         "API Reference/api-authentication",
         "API Reference/outbound-webhooks",
+        "API Reference/tenant-re-rental-status",
         ...apiSidebar
       ]
     }
