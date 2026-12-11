@@ -1,0 +1,23 @@
+docusaurus-site/docs/Deployment/paypal-invoice-payments.md
+  s_c1290187783145::t_948045d0f9fb87 64
+  s_c1290187783145::t_fb402963af8dc8 65
+  s_c1290187783145::t_7cde0d9c8c508f 60,77,85
+docusaurus-site/docs/Deployment/status-monitor.md
+  s_c1290187783145::t_c2ab32e6a06a16 85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c3f9245c8385e5dcc0f6099297b50ee8a759d038",
+  "prompts": {},
+  "sessions": {
+    "s_c1290187783145": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26351-f6ab-7d43-a60f-aaa483ffa6c8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "scoobs-mystery-bytes <15992407+scoobs-mystery-bytes@users.noreply.github.com>"
+    }
+  }
+}
