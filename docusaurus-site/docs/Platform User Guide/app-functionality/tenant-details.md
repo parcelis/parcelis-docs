@@ -24,7 +24,8 @@ lease records. A lease without an end date is shown as **Month-to-Month**.
 ## Contact Information
 
 The Contact Information card shows the tenant's name, email address, phone number, archived date when applicable,
-and primary emergency contact. Select the emergency contact's name to review or edit their information.
+**Eligible to re-rent** assessment (**Not assessed**, **Yes**, **No**, or **Review**, along with any saved reason and
+last-updated details), and primary emergency contact. Select the emergency contact's name to review or edit their information.
 
 ## Collections and Invoices
 
