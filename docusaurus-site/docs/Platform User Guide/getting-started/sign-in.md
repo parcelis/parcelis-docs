@@ -31,10 +31,15 @@ Sessions use a seven-day lifetime that NextAuth can renew when checking the sess
 
 Select **Forgot your password?** beneath the sign-in button, then enter your email address. If an active account uses
 that address, Parcelis sends a one-time reset link that expires after 30 minutes. Open the link, choose and confirm a
-new password of at least 12 characters, then sign in with the new password. Resetting a password does not sign out other browsers; their sessions remain valid until expiration.
+new password of at least 12 characters, then sign in with the new password. Parcelis sends a security notice
+to your sign-in email and signs out existing sessions when they next check your account.
 
 ## Change your password
 
 Open **My Account** and select **Change password**. Enter your current password, then enter and re-enter a new
 password of at least 12 characters. The new password entries must match before the update can be submitted. You can
-also change your password from the **Account info** card on **My Profile**.
+also change your password from the **Account info** card on **My Profile**. Parcelis sends a security
+notice to your sign-in email.
+
+If you receive a password-change notice you didn't expect, reset your password from your usual Parcelis
+sign-in page. Contact your Parcelis administrator if you need help securing your account.
