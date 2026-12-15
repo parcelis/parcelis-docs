@@ -19,7 +19,9 @@ and revokes outstanding password-reset links. Contact your Parcelis administrato
 a change you did not make.
 
 To change your password, enter your current password, then enter and re-enter a new password of at least
-12 characters. A password change or reset cancels any pending email change.
+12 characters. A password change or reset cancels any pending email change and sends a security notice to
+your current sign-in email. If you receive a password-change notice you didn't expect, reset your password
+from your usual Parcelis sign-in page and contact your Parcelis administrator if you need help.
 
 Use the profile photo panel to upload, replace, or remove a GIF, JPG, PNG, or WebP image up to 2 MB. Your profile photo
 is shared across every organization you belong to.
