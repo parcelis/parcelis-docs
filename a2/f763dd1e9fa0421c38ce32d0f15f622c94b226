@@ -1,0 +1,23 @@
+"docusaurus-site/docs/Platform User Guide/getting-started/sign-in.md"
+  s_a84c58bd9184fe::t_3af1dd75af9890 34-35,41-45
+"docusaurus-site/docs/Platform User Guide/navigation-and-preferences/profile.md"
+  s_a84c58bd9184fe::t_3af1dd75af9890 22-24
+docusaurus-site/docs/Deployment/email-configuration.md
+  s_a84c58bd9184fe::t_3af1dd75af9890 53,61-66,69,84,86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a2f763dd1e9fa0421c38ce32d0f15f622c94b226",
+  "prompts": {},
+  "sessions": {
+    "s_a84c58bd9184fe": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a277dc-74d7-7051-870c-259c8d2985a0",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "scoobs-mystery-bytes <15992407+scoobs-mystery-bytes@users.noreply.github.com>"
+    }
+  }
+}
