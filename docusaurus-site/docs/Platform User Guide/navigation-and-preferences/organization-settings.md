@@ -109,8 +109,9 @@ setup, and troubleshooting.
 ### Webhooks
 
 Organization owners and administrators can configure one webhook per organization.
-Open **Settings → Organization → Webhooks**, or select **Manage webhooks** on the
-Maintenance dashboard to preselect **Maintenance ticket created**.
+Open **Settings → Organization → Webhooks**, or select **Manage webhooks** on the Maintenance
+dashboard to preselect **Maintenance ticket created**. On phones, the shortcut appears as the
+webhook icon next to **New Item**.
 
 1. Select **Create webhook** and enter your receiver's public HTTPS URL.
 2. Select **Maintenance ticket created** in **Trigger event**. To sign deliveries,

@@ -40,7 +40,8 @@ The ticket detail header groups **Edit Maintenance** with the current workflow a
 
 ## Create or Edit a Ticket
 
-Select **New Maintenance Item** or **Edit Maintenance**. Required details are a title, property, at least one unit,
+Select **New Maintenance Item** (**New Item** on phones) to create a ticket, or **Edit Maintenance** to edit one.
+Required details are a title, property, at least one unit,
 category, description, requester, and priority. You can mark a request urgent and record whether consent to enter
 the premises is granted. Use **Maintenance Images** to attach one or more JPG, PNG, or WebP images up to 2 MB;
 existing images can be removed
