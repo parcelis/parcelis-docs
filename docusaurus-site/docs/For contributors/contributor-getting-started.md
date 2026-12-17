@@ -37,11 +37,24 @@ Choose one setup path on a new local database.
   `SEED_ADMIN_PASSWORD` of at least 12 characters in `.env`. Run `pnpm db:seed` for a bootstrap-only
   workspace or `pnpm db:seed:demo` to include sample records. Start `pnpm dev` and sign in with the
   seeded administrator.
-- **Registration UI** — Skip the seed commands and start `pnpm dev`. Select **Fresh install** for a
-  bootstrap-only workspace or **Demo install** for starter records, then create your account.
+- **Browser setup** — Start `pnpm dev` after migrating the unseeded database. Open the sign-in page and
+  select **Set up Parcelis**. Follow [the first-run setup steps](../Platform%20User%20Guide/getting-started/sign-in.md)
+  to create and verify the initial administrator account.
 
-Use an email other than `admin@parcelis.dev` for a new account. A historical migration already
-creates that account, and seed reruns leave existing passwords in place.
+Once browser setup creates the administrator account, use a separate local database for seed-managed data.
+Stop the running dev process and run the following from the application repository root with PostgreSQL running
+and seed settings configured in `.env`.
+
+```bash
+docker compose -f docker-compose-dev.yml exec postgres-service createdb -U parcelis parcelis_seed
+(
+  export DATABASE_URL='postgresql://parcelis:parcelis@localhost:54320/parcelis_seed?schema=public'
+  pnpm db:migrate && pnpm db:seed && pnpm dev
+)
+```
+
+To return to the browser-created organization, stop the seed-managed dev process and run `pnpm dev` with your
+usual `.env`.
 
 `pnpm dev` runs the web app, API, and React Email previews with hot reload. Docker provides nginx,
 PostgreSQL, pgAdmin, MinIO, and the one-time MinIO initialization job.

@@ -8,20 +8,28 @@ Parcelis requires an account before you can access the workspace.
 2. Enter your email address and password.
 3. Select **Sign in**.
 
-New users can select **Create account** on the same page. Parcelis sends a verification link to the supplied email
-address; opening it activates the account before sign-in. Passwords must be at least 12 characters long.
-If the link expires, try signing in and select **Resend verification email**.
-
 If sign-in is temporarily unavailable, the login page shows an error and keeps the form open. Contact your
 administrator so they can check the authentication service configuration.
+
+## Set up a new installation
+
+On a new installation, select **Set up Parcelis** on the sign-in page. Choose **Fresh install** for required
+setup data or **Demo install** to include starter records. Enter the initial administrator’s email address
+and a password of at least 12 characters. Select **Create account**, then open the verification link sent to
+that address.
+
+Parcelis creates the initial organization and closes public setup as soon as it creates the administrator
+account. If the link expires, try signing in and select **Resend verification email**. After signing in, the
+administrator can add users from **Settings → Security → Users**.
 
 If you create your account with **Demo install**, sign in with that account in the same browser
 to open the demo welcome page. Select **Continue setup** to open Properties. The page also
 links to Tenants, Leases, and Income, where you can manage the sample records and invoices.
 
-For local development, `pnpm db:seed` creates a bootstrap administrator if the account does not
-already exist. Set `SEED_ADMIN_EMAIL` to an unused address and set `SEED_ADMIN_PASSWORD` to a unique
-password of at least 12 characters. Seed reruns keep existing administrator passwords.
+For local development, see [Contributor Setup](../../For%20contributors/contributor-getting-started.md) for
+command-line seeding and instructions for running a separate seed-managed database.
+
+## Sign out
 
 Sign out is available from the **My Account** menu at the bottom of the sidebar. Signing out clears this browser's session cookie and signs out other open tabs in the same browser.
 
