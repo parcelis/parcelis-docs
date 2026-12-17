@@ -80,3 +80,32 @@ The worker renders account verification and password-reset notifications with th
 When rolling out this version, deploy the updated worker before the API. Older workers reject notification jobs with the new template field, so deploying the API first would prevent verification and password-reset emails from being delivered.
 
 Recovery avoids adding another queued job when the original still exists. Email delivery is nevertheless **at least once**: if an SMTP server accepts an email immediately before the worker loses its progress record, a recovered job can send that email again. Parcelis cannot guarantee exactly one email across an SMTP and Redis failure.
+
+
+## Upgrade workers for lease admin reminders
+
+Lease admin reminders introduce a new lease-reminder job and email template. Older workers cannot
+process these formats. The new worker can create reminder work during reconciliation, even before
+an administrator edits the new settings.
+
+1. Apply the additive organization reminder migration before starting the updated application or worker.
+2. Stop and drain all older workers before starting the reminder-capable worker. Do not run old and new
+   worker versions concurrently against the same database and Redis queues during this upgrade.
+3. Start the updated worker, then update the API and web application. Check worker health and failed
+   deliveries after deployment. Saved organization SMTP settings and deployment SMTP fallback still apply.
+
+Before rolling back to an older worker, disable both reminders while the compatible API is available.
+Keep compatible workers running until pending and in-flight lease-reminder jobs and their reminder-email
+jobs have drained. Confirm that no reminder work remains for the older worker to claim, then stop the
+compatible workers before starting the older version. Preserve delivery records and idempotency keys.
+If incompatible workers have already failed reminder work, restore compatible workers and inspect the
+failed outbox events and deliveries; replay only work that is still inside the reminder delivery window.
+
+Reminder recovery rechecks the original schedule and current eligibility. It can resume skipped jobs
+and emails suppressed because eligibility was temporarily lost. Actual SMTP failures retain their normal
+retry policy; reconciliation does not erase dispatch backoff or resend accepted messages.
+
+Existing v1 reminder-email payloads remain readable when they have no explicit reminder date. The worker
+recovers the original date from the event's scoped idempotency key rather than recomputing it from settings.
+No queued-row migration or deletion is needed. Recovery runs separately from normal outbox polling with
+an overlap guard, so a slow recovery scan does not hold up unrelated events or polling heartbeats.
