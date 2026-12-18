@@ -43,7 +43,40 @@ Select the property or unit to open its corresponding detail page.
 
 ## Associated Tenants
 
-The Associated Tenants card lists every tenant assigned to the lease. Select a tenant to open their lease record in a drawer.
+The Associated Tenants card lists the current residents of the lease. Select a tenant to open their lease record in a drawer.
+
+## Change partial payments
+
+On the **Leases** dashboard, open the lease row’s **Actions** menu and select **Edit Lease**. Select or
+clear **Allow partial payments**, then save. To turn it on, first enable the organization’s
+**Allow partial invoice payments** setting under **Settings → Leasing → General**. You can clear
+a saved lease preference while the organization setting is off. Save the change to keep partial
+payments off for that lease if the organization enables them again.
+
+## Amend a Finalized Lease
+
+Choose **Edit Lease** to revise monthly rent, the due day, or the end date of a fixed term. Choose
+**Actions → Edit Tenants** to change the resident roster. With **Tenants → View**, you can also change billing
+responsibility and tenant shares. The total security deposit stays fixed.
+
+1. Select the lease start date or the first day of a future billing month in the organization's time zone.
+2. Enter the changes and the reason, then select **Preview invoices**. Review the affected periods, amounts,
+   due dates, and recipients. The preview identifies invoices that will be added, revised, or removed.
+3. Select **Apply amendment**. If a payment or another edit changes the preview, review a new preview before applying.
+
+Amendments can change eligible future rent invoices, including zero-amount invoices without payment history.
+Existing rent invoices are protected at upgrade because earlier versions did not record PDF downloads. After
+the upgrade, downloading a rent invoice PDF marks it as issued and protects it from amendment. Payment
+history, manual edits, notes, and due dates also protect invoices from changes.
+
+Lease Details shows the current terms, roster, and tenant shares until the amendment's effective date in the
+organization's time zone. Expand **Lease activity** to see the changes, effective date, and reason. Apply any
+further amendment after the pending amendment takes effect.
+
+Amendments are available for scheduled, active, and notice leases with an eligible property and unit. They
+keep the existing property, unit, lease start date, and term type. Apply requires **Leases → View and Edit**
+and **Invoices → View and Edit**. Changing billing responsibility, tenant shares, or the roster also requires
+**Tenants → View**.
 
 ## Archive or Delete a Lease
 

@@ -8,8 +8,8 @@ Draft leases are unfinished. Scheduled leases have been completed with a future 
 current occupancy. Active and notice leases count as occupied; ended leases remain in the lease history.
 
 For joint billing, all tenants share one invoice balance. For individual billing, each tenant has a rent and deposit
-share; the shares must add up to the lease totals. When partial payments are disabled, an invoice must be paid in
-full in one payment or one payment batch.
+share. The shares must add up to the lease totals. Partial payments require both the organization and the
+lease to allow them. If either setting is off, one payment or payment batch must cover the remaining balance.
 
 When invoices are generated while creating a lease, fixed-term leases receive one invoice for every month in the
 lease term. Month-to-month leases receive an initial 12-month invoice horizon; create later invoices manually
