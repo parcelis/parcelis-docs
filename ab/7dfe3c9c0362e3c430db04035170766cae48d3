@@ -1,0 +1,33 @@
+"docusaurus-site/docs/Platform User Guide/app-functionality/lease-dashboard.md"
+  s_cd0d8932887567::t_8c3314e07fcd1a 24-26
+  s_cd0d8932887567::t_23093ee4c06a61 19-23,27,34-39,46-48,58-73
+"docusaurus-site/docs/Platform User Guide/app-functionality/lease-details.md"
+  s_cd0d8932887567::t_d48f5eb048e450 51-54
+  s_cd0d8932887567::t_32573fa9aeb670 46-50,55-79
+"docusaurus-site/docs/Platform User Guide/core-concepts/lease.md"
+  s_866931999e492b::t_384934eed7091c 11-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ab7dfe3c9c0362e3c430db04035170766cae48d3",
+  "prompts": {},
+  "sessions": {
+    "s_866931999e492b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27d6b-75df-7010-91e6-551c70119a0b",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "scoobs-mystery-bytes <15992407+scoobs-mystery-bytes@users.noreply.github.com>"
+    },
+    "s_cd0d8932887567": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28229-9e90-7743-a117-0c50b8d07abb",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "scoobs-mystery-bytes <15992407+scoobs-mystery-bytes@users.noreply.github.com>"
+    }
+  }
+}
