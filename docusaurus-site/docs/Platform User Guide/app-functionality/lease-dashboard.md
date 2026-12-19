@@ -110,22 +110,45 @@ the amendment can proceed. At least one resident is required.
 ## Renew a lease
 
 Choose **Actions → Renew Lease** with **Leases → Create** and **Leases → Edit**.
-Renewal is unavailable for month-to-month leases, leases without an end date, and
-fixed leases configured to continue month to month. Enter a valid start date after the
-existing fixed lease ends; a missing or invalid date is rejected. A continuing
-month-to-month lease needs a recorded end first. Parcelis creates one linked renewal draft and
-opens the lease wizard with the same property, unit, residents, and billing settings.
-The draft copies the predecessor's effective household at the new start date, excluding
-former residents. If a renewal already exists, continue to that record instead. If it is
-archived, use **Open archived renewal** and **Unarchive Lease** on its details before
-resuming; this requires archive permission. Parcelis does not create another linked draft.
-If the unit has another unfinished, unarchived lease draft, renewal creation is
-blocked. Resume, archive, or delete that draft before creating the renewal.
+You can renew an active, notice, ended, or scheduled fixed-term lease. Parcelis blocks
+archived leases, drafts, leases without a fixed end date, leases configured to continue
+month to month, and leases missing a property or unit. The action explains the next step
+when renewal is blocked.
 
-Review the new term, rent, deposit, and household allocations before finalizing.
-Creating a draft does not create invoices or change occupancy. Finalization checks
-unit availability and overlapping dates, then uses the normal invoice and lifecycle
-process.
+The renewal starts the day after the source lease ends by default and cannot start on or
+before the source end date. For a **Notice** lease, confirm that the residents are staying
+under a new lease and enter a reason. For an **Ended** lease, confirm the agreed start
+date. If the start is later than the day after the source end date, the wizard shows the
+vacant period. A renewal from an ended lease can start before the current date in the
+organization's time zone; the wizard warns that this creates backdated charges and
+requires a separate confirmation at finalization.
+
+Parcelis creates one linked renewal draft and opens the lease wizard with the same property,
+unit, eligible residents, rent, rent item, due day, billing responsibility, partial-payment
+policy, currency, and proposed start date. The draft copies the predecessor's effective
+household at the new start date, excluding former residents. If a renewal already exists,
+continue to that record instead. If it is archived, use **Open archived renewal** and
+**Unarchive Lease** on its details before resuming; this requires archive permission.
+Parcelis does not create another linked draft. If the unit has another unfinished,
+unarchived lease draft, renewal creation is blocked. Resume, archive, or delete that draft
+before creating the renewal.
+
+By default, the renewal carries over the existing deposit without creating a second deposit
+invoice. Choose **Create a new deposit charge** to set new deposit terms; the wizard shows the
+source deposit history and warns that this creates a second deposit charge.
+
+Review the new term, rent, deposit, and household allocations before finalizing. The review
+step lists the planned new rent invoices, source lease invoices and balances, the deposit
+treatment, and any blocking conflicts. Resolve overlapping leases or existing billing on the
+unit before finalizing. Parcelis never voids or credits source invoices automatically.
+Creating a draft does not create invoices or change occupancy. Finalization links the two
+leases and uses the normal invoice and lifecycle process.
+
+Renewal drafts appear under **Unfinished leases** with a **Draft** status. Select
+**Resume draft** to continue them. The wizard shows a **Renewing Lease #X** banner that links
+back to the source lease, and the source and successor lease details link to each other after
+finalization. See [Lease Details](./lease-details.md) for renewal confirmations, permissions,
+and finalization behavior.
 
 ## Lease notes
 
