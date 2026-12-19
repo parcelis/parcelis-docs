@@ -1,0 +1,16 @@
+"docusaurus-site/docs/Platform User Guide/app-functionality/lease-dashboard.md"
+  h_a5ff85794783c2 113-151
+"docusaurus-site/docs/Platform User Guide/app-functionality/lease-details.md"
+  h_a5ff85794783c2 18-23,72-112
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5b5cb2e98b8c07cb56820560d01f54d40109562a",
+  "prompts": {},
+  "humans": {
+    "h_a5ff85794783c2": {
+      "author": "scoobs-mystery-bytes <15992407+scoobs-mystery-bytes@users.noreply.github.com>"
+    }
+  }
+}
