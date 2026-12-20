@@ -1,0 +1,25 @@
+"docusaurus-site/docs/Platform User Guide/app-functionality/lease-dashboard.md"
+  s_d1d4b132ada269::t_2e918f2805849b 44
+"docusaurus-site/docs/Platform User Guide/app-functionality/lease-details.md"
+  s_d1d4b132ada269::t_778e623a449f26 32,46-51
+"docusaurus-site/docs/Platform User Guide/core-concepts/lease.md"
+  s_d1d4b132ada269::t_fa13a07ef317e4 15-16
+"docusaurus-site/docs/Platform User Guide/navigation-and-preferences/organization-settings.md"
+  s_d1d4b132ada269::t_b60c0052e1a5f6 11-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fe2bb6e61f4b16bbcfe76f3e862361a00d6cbf26",
+  "prompts": {},
+  "sessions": {
+    "s_d1d4b132ada269": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2917e-beff-7cb1-8e2d-4bd19dde5614",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "scoobs-mystery-bytes <15992407+scoobs-mystery-bytes@users.noreply.github.com>"
+    }
+  }
+}
