@@ -29,7 +29,7 @@ The summary header shows the property, unit, lease term, and current lease statu
 shown as **Month-to-Month**.
 
 Scheduled leases activate on their start date in the organization's timezone. Fixed-term leases end after their
-last day, unless they continue month-to-month. These changes update occupancy without generating invoices.
+last day, unless they continue month-to-month. These transitions update occupancy; rent generation runs separately.
 The worker checks PostgreSQL at startup and periodically, so leases still transition after a missed queue job or
 worker downtime.
 
@@ -42,6 +42,12 @@ show their start date and **Log timestamp unavailable**. If
 activation or expiration failed, a user with **Leases → Edit** can choose **Retry activation** or **Retry expiration**
 from **Actions** once the start date has arrived or the end date has passed, respectively. Reconciliation also keeps
 retrying eligible leases automatically.
+
+For open-ended leases, **Rent generated through** shows the latest generated period. Parcelis checks the schedule at
+startup and periodically, adds missing future periods, and catches up after downtime. If the schedule needs review,
+the page shows a reason. Resolve the issue and select **Retry rent generation**; retry requires **Leases → Edit**
+and **Invoices → Create**. Existing invoices, including voided and paid records, are preserved. Unclear history or
+conflicting invoices may require reconciliation before generation can continue.
 
 The metric cards show the monthly rent and the rent due day. If no rent due date is available, Parcelis shows
 **Not set**.
