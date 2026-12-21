@@ -1,0 +1,27 @@
+docusaurus-site/docs/Deployment/deploy-with-docker-compose.md
+  s_31963753740613::t_50e2b4a778ff01 221-222
+docusaurus-site/docs/Deployment/email-configuration.md
+  s_31963753740613::t_384ce662f4dca9 89-90
+docusaurus-site/docs/Deployment/status-monitor.md
+  s_31963753740613::t_4415c2c20befc9 170-171
+docusaurus-site/docs/Deployment/upgrade-postgresql.md
+  s_31963753740613::t_c45aa1ea81399e 124-125
+docusaurus-site/sidebars.ts
+  s_31963753740613::t_f5ec8c901b3025 101
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "69b498fb2e5af634bb76663b819c863956bf10a9",
+  "prompts": {},
+  "sessions": {
+    "s_31963753740613": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29403-8eea-7e32-8795-664df700862b",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "scoobs-mystery-bytes <15992407+scoobs-mystery-bytes@users.noreply.github.com>"
+    }
+  }
+}
