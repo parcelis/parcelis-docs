@@ -1,0 +1,19 @@
+docusaurus-site/docs/Deployment/backup-and-recovery.md
+  s_31963753740613::t_0677acd37ff59b 1-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "05e17835c589c9215cf45d8feb57f32d18a5ac97",
+  "prompts": {},
+  "sessions": {
+    "s_31963753740613": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29403-8eea-7e32-8795-664df700862b",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "scoobs-mystery-bytes <15992407+scoobs-mystery-bytes@users.noreply.github.com>"
+    }
+  }
+}
