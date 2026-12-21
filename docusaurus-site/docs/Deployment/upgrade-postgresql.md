@@ -121,3 +121,5 @@ To return to PostgreSQL 16 before accepting application writes on 18, stop the u
 After accepting writes on 18, switching back to the old volume discards those new writes. Keep 18 as the source of truth and arrange data reconciliation or recovery; do not promise an automatic downgrade. Retain both volumes and backups until the upgrade is accepted and your retention period has passed.
 
 For external databases, rehearse the upgrade on a restored copy, take a final backup after stopping writers, upgrade through the provider, and confirm the endpoint and credentials before applying Parcelis migrations. This helper only supports the supplied local Docker named-volume layout.
+
+See [Back up and recover Parcelis](backup-and-recovery.md) for the recovery exercise and production readiness checklist.

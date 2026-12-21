@@ -86,3 +86,5 @@ The worker renders account verification, password-reset links, and account secur
 Deploy the updated worker before the API. Older workers reject queued messages that use the new password-change notice template.
 
 Recovery avoids adding another queued job when the original still exists. Email delivery is nevertheless **at least once**: if an SMTP server accepts an email immediately before the worker loses its progress record, a recovered job can send that email again. Parcelis cannot guarantee exactly one email across an SMTP and Redis failure.
+
+See [Back up and recover Parcelis](backup-and-recovery.md) for the recovery exercise and production readiness checklist.

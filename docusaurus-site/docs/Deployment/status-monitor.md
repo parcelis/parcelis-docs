@@ -167,3 +167,5 @@ Configure any reverse proxy to connect over HTTPS and verify the monitor certifi
 Co-locating it with Parcelis leaves shared host outages undetectable from that page.
 Durable history, incident editing, alert retries, and monitoring the monitor itself
 remain production follow-up work.
+
+See [Back up and recover Parcelis](backup-and-recovery.md) for the recovery exercise and production readiness checklist.

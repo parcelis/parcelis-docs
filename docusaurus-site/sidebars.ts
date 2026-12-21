@@ -98,6 +98,7 @@ const sidebars: SidebarsConfig = {
         "Deployment/deploy-with-docker-compose",
         "Deployment/deploy-with-docker-compose-single-image",
         "Deployment/upgrade-postgresql",
+        "Deployment/backup-and-recovery",
         "Deployment/email-configuration",
         "Deployment/installation-identity",
         "Deployment/status-monitor",
