@@ -1,0 +1,21 @@
+"docusaurus-site/docs/Platform User Guide/app-functionality/manage-a-tenant.md"
+  s_7dc076c3687417::t_1fa701a6fd82b4 42
+"docusaurus-site/docs/Platform User Guide/app-functionality/manage-a-property.md"
+  s_7dc076c3687417::t_1fa701a6fd82b4 34-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5745cb4109df720aa36b54e236afb33f33433a57",
+  "prompts": {},
+  "sessions": {
+    "s_7dc076c3687417": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a296da-547a-73a2-ae3c-da0fdea75357",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "scoobs-mystery-bytes <15992407+scoobs-mystery-bytes@users.noreply.github.com>"
+    }
+  }
+}
