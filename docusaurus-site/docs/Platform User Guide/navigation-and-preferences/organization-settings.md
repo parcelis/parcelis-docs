@@ -20,6 +20,12 @@ select **Retry** beside **Unable to load note timestamps** to load the timestamp
 Administrators can also upload or remove separate organization avatars for light and dark themes. Use JPG, PNG,
 WebP, or GIF images up to 2 MB. The active organization's avatar appears in the expanded sidebar.
 
+### Lease renewal window
+
+Organization owners and administrators can set **Lease renewal window (days)** in **Settings → Leasing → General**.
+Enter 1–365 days and select **Save**. The default is 30 days. The Portfolio Priority Queue shows leases ending
+within this window that need a renewal decision. Select **Disable** to hide renewal reminders from the queue.
+
 ### Organization address
 
 Use the organization address to record the business's own mailing address for organization-level contacts and

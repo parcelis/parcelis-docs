@@ -27,9 +27,11 @@ eligible income leases shows an empty state. Selections are saved in the page ad
 shows one property, and `/income?propertyId=3&unitId=12` narrows it to one unit. Existing unit-only links such as
 `/income?unitId=12` continue to work. A property/unit combination that does not match shows no income results.
 
-Select **Clear Filters** to remove both property and unit selections. Your search, grouping, and other URL
-parameters stay as they were. If the page was opened with a `tenantId` restriction, a notice identifies the
-tenant scope; clearing property and unit filters keeps that restriction and its notice visible.
+Select **View outstanding invoices** from Portfolio's Rent Roll to see scheduled rent invoices for the card's
+service month that still have a balance. Partially paid invoices show their remaining balance.
+
+Select **Clear Filters** to clear property, unit, invoice, lease-history, and rent-month filters. Search,
+grouping, and any tenant restriction stay in place.
 
 ## Manual Invoices
 
