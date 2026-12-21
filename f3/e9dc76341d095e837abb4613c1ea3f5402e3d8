@@ -1,0 +1,25 @@
+"docusaurus-site/docs/Platform User Guide/navigation-and-preferences/organization-settings.md"
+  s_7dc076c3687417::t_1fa701a6fd82b4 23-28
+"docusaurus-site/docs/For contributors/contributor-getting-started.md"
+  s_7dc076c3687417::t_1fa701a6fd82b4 120-121
+"docusaurus-site/docs/Platform User Guide/app-functionality/income-dashboard.md"
+  s_7dc076c3687417::t_1fa701a6fd82b4 30-34
+"docusaurus-site/docs/Platform User Guide/getting-started/portfolio-dashboard.md"
+  s_7dc076c3687417::t_1fa701a6fd82b4 9-13,22-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f3e9dc76341d095e837abb4613c1ea3f5402e3d8",
+  "prompts": {},
+  "sessions": {
+    "s_7dc076c3687417": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a296da-547a-73a2-ae3c-da0fdea75357",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "scoobs-mystery-bytes <15992407+scoobs-mystery-bytes@users.noreply.github.com>"
+    }
+  }
+}
