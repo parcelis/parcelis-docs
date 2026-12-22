@@ -1,0 +1,25 @@
+docs/Deployment/deploy-with-docker.md
+  s_17a63772171232::t_b159e6483b5009 18
+docusaurus-site/docs/Deployment/deploy-with-docker-compose-single-image.md
+  s_17a63772171232::t_fd52fbcde90c2a 27
+docusaurus-site/docs/Deployment/deploy-with-docker.md
+  s_17a63772171232::t_6676ec78dd0633 17
+docs/Deployment/deploy-with-docker-compose-single-image.md
+  s_17a63772171232::t_cf62c5541ea6bd 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5a75fed6e5b3eef3a848edc853a039cf063fb7ad",
+  "prompts": {},
+  "sessions": {
+    "s_17a63772171232": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "b5c521c4-b798-4b61-883a-1d6b7b685aa4",
+        "model": "unknown"
+      },
+      "human_author": "scoobs-mystery-bytes <15992407+scoobs-mystery-bytes@users.noreply.github.com>"
+    }
+  }
+}
