@@ -25,6 +25,7 @@ Use the modular [Docker Compose stack](doc:deploy-with-docker-compose#setting-up
 ## Image name and tags
 
 The image is published from each GitHub release with its version tag. Use a release that includes documentation removal, or build from the matching application checkout. The environment template leaves `PARCELIS_VERSION` empty so deployment fails until a compatible tag is selected.
+Published tags are multi-architecture manifests for `linux/amd64` and `linux/arm64`; Docker pulls the matching variant automatically.
 
 | Image               | Tag examples       |
 | ------------------- | ------------------ |

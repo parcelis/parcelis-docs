@@ -15,6 +15,7 @@ For Docker-direct deployments using an external database, use your provider's ma
 ## Requirements
 
 To run Parcelis with Docker, the minimum requirements are simply those required to install and run Docker. The production Compose stack includes nginx as the proxy for the web app and API.
+Published Parcelis application images provide both `linux/amd64` and `linux/arm64` variants; Docker selects the correct one automatically for your host.
 
 ## Setting up Parcelis
 
