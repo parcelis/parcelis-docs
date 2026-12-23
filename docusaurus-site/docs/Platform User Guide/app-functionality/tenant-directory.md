@@ -37,4 +37,10 @@ Open the actions menu on a tenant row to:
 - Add or update internal notes.
 - Archive an active or past tenant.
 - Restore an archived tenant.
-- Permanently delete a tenant.
+- Permanently delete an unused tenant.
+
+Parcelis blocks deletion for tenants with finalized leases or billing history. If the tenant is active or past and
+you have permission to archive tenants, select **Archive instead** in the delete dialog.
+
+Deleting a tenant assigned to an unbilled draft lease requires permission to delete leases. Parcelis removes
+the tenant's assignment and keeps the draft and any other tenant assignments.
