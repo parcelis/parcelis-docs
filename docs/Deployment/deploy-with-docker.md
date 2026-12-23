@@ -49,7 +49,7 @@ The published documentation image is designed to be mounted at `/docs/` by the n
 docker compose --env-file .env.production up -d
 ```
 
-For a single-image deployment that bundles the web app, API, worker, and nginx routing into one container, see [Deploy with the Single-Image Docker Build](doc:deploy-with-docker-compose-single-image).
+For a single-image deployment that bundles the web app, API, worker, nginx, PostgreSQL, Redis, and MinIO into one container (with optional external service overrides), see [Deploy with the Single-Image Docker Build](doc:deploy-with-docker-compose-single-image).
 
 <Callout icon="⚠️" theme="warning">
 If you are planning to run Parcelis in a production environment, update the values for the database, object storage, and authentication settings before you expose the service publicly. Use strong, unique credentials and keep them out of shell history and version control.
