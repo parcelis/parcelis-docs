@@ -12,5 +12,5 @@ share; the shares must add up to the lease totals. When partial payments are dis
 full in one payment or one payment batch.
 
 When invoices are generated while creating a lease, fixed-term leases receive one invoice for every month in the
-lease term. Month-to-month leases receive an initial 12-month invoice horizon; create later invoices manually
-because Parcelis does not automatically extend that horizon.
+lease term. Month-to-month leases receive an initial projection using the organization’s rent schedule setting.
+Parcelis automatically adds future rent invoices while the lease continues and catches up after worker downtime.

@@ -8,6 +8,9 @@ Organization links retain the `/o/<organization-slug>` prefix. The previous orga
 Settings uses a shared panel with grouped navigation beside the current section. On smaller screens, use the
 **Settings section** selector to switch sections. Available sections follow your permissions.
 
+In **Settings → Leasing → General**, owners and administrators can set **Month-to-month rent schedule (months)**
+to 1–24 months. The default is 12. Reducing the setting does not remove existing invoices.
+
 Organization administrators can update the organization name, address, phone number, contact email address, and URL slug. Saving a new
 slug updates the organization URL; use the new URL for subsequent navigation.
 
