@@ -182,6 +182,14 @@ compatible app/proxy pair and its corresponding proxy-count setting. The followi
 and authentication guidance applies separately when the selected application upgrade includes
 those changes.
 
+### Partial payment policy during upgrades and rollbacks
+
+Apply the database migrations before routing billing traffic to the new release.
+Keep those migrations in place during an application rollback. PostgreSQL enforces the saved policy for
+billing requests from older application instances, which may show a generic error when they try to record
+a partial payment. Recording a partial receipt while the policy is off requires an application version
+that supports receipt reconciliation. A write that settles the remaining balance can still succeed.
+
 ### Database and authentication upgrades
 
 The NextAuth upgrade removes the database `Session` table. Previous application instances still query that table, so this upgrade requires a maintenance window; do not apply migrations while old instances are serving requests.
