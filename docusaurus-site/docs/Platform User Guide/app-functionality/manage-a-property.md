@@ -45,6 +45,10 @@ retrieve property activity events, including through general or property-filtere
 
 Archiving and unarchiving require Properties Archive permission. Use **Actions → Archive Property** to hide a property from the default property list without permanently deleting it. Archived properties can be found by filtering for archived records. For archived properties, use **Actions → Unarchive Property** to restore them to the active list.
 
+You can archive a property with scheduled, active, or notice-period leases. Those leases and their
+outstanding balances remain in effect. Unarchive the property before creating or finalizing leases for
+its units. Each unit retains its own archive status.
+
 ## Delete a Property
 
 Deleting requires both Properties Delete and Units Delete permissions. Use **Actions → Delete Property** only when the property should be permanently removed and has no history. Properties with leases, invoices, applications, maintenance, notes, or activity must be archived so their records remain available. Parcelis asks for confirmation before deleting.
