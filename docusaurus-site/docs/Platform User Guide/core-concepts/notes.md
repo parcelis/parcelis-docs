@@ -13,5 +13,3 @@ drawer from a property, unit, tenant, or maintenance ticket page to manage its n
 1. Select **Add Notes** in the page header.
 2. In the **Notes** tab, enter a note and select the arrow in the lower-right of the text field.
 3. Use the vertical actions menu on an existing note to **Edit** or **Delete** it.
-
-The **Files** tab is reserved for future attachments.

@@ -44,7 +44,6 @@ On a unit page, select **Edit Unit**. Parcelis opens the property drawer directl
 
 Select **Actions → Add Notes** in the page header to open the Notes drawer. Add internal unit context such as access
 instructions, condition details, or renewal reminders. Use a note's vertical actions menu to edit or delete it.
-The **Files** tab is reserved for future attachments.
 
 ## Create Maintenance
 
