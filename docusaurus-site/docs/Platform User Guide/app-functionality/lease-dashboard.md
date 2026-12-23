@@ -43,6 +43,8 @@ and does not count as current occupancy until activation. Parcelis checks the un
 the draft. Completing it creates the full rent invoice schedule for a fixed term spanning at most 120 calendar months,
 or the first 12 calendar months for a month-to-month lease. A fixed term spanning more than 120 months cannot be
 finalized. Scheduled leases receive their invoices at finalization; activation does not create another schedule.
+If you retry finalization after activation and the lease terms and settings are unchanged,
+Parcelis returns the existing lease and billing summary. If the lease was edited, reload its details.
 Partial first and last months are prorated. The wizard creates separate **Security deposit** invoices.
 A deposit with no payment stays outstanding. A recorded payment reduces its balance, and a full payment
 marks it paid. These entries record money already received.
