@@ -1,0 +1,21 @@
+docusaurus-site/docs/Deployment/deploy-with-docker-compose-single-image.md
+  s_17a63772171232::t_d2c31e668f7f8a 5,24,26,29,34,39-40,42-43,46-51,99,102-103,105,108,110-113,119-126,129-134,137
+docs/Deployment/deploy-with-docker-compose-single-image.md
+  s_17a63772171232::t_81e0c2f26824be 6,25,27,30,35,40-41,43-44,47-52,100,103-104,106,109,111-114,120-127,130-135,138
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7fc88cb40535b902b3d5e37fd1823e84f5a84959",
+  "prompts": {},
+  "sessions": {
+    "s_17a63772171232": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "b5c521c4-b798-4b61-883a-1d6b7b685aa4",
+        "model": "unknown"
+      },
+      "human_author": "scoobs-mystery-bytes <15992407+scoobs-mystery-bytes@users.noreply.github.com>"
+    }
+  }
+}
