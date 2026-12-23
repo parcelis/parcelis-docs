@@ -2,6 +2,7 @@
 title: Upgrade PostgreSQL 16 to 18
 slug: /upgrade-postgresql
 ---
+
 Parcelis Compose deployments and local development now target **PostgreSQL 18**. This is a breaking deployment change. PostgreSQL 18 cannot open PostgreSQL 16 data files; Prisma migrations do not convert them.
 
 ## Stay on PostgreSQL 16 until you are ready
@@ -30,7 +31,7 @@ When you are ready to migrate, restore the supplied PostgreSQL 18 service config
 - Save the previous release's Compose files, image tags, environment files, and secrets. Back up object storage and Redis separately; the script only migrates PostgreSQL.
 - Keep the same Compose project name, environment file, database credentials, and database name. Changing the project name can select different volumes and make existing data appear missing.
 - Provide disk space for the original database, a full logical backup, and the restored database plus indexes. Keep a separate off-host backup. Docker Compose v2 and Node.js 24 are required for the helper; pnpm and a local PostgreSQL installation are not required.
-- Download the updated Compose file, environment template, and `scripts/upgrade-postgres.mjs` from the **exact same release tag or full commit**. Use the `PARCELIS_REF` selected in the [modular](deploy-with-docker-compose.md#setting-up-parcelis) or [single-image](deploy-with-docker-compose-single-image.md#running-with-docker-compose) deployment guide. Keep `PARCELIS_VERSION` set to the release image tag or the tag assigned to locally built images from that commit. Supply only the tag, not a full image reference; every image using `PARCELIS_VERSION` in the selected Compose file must be available with that tag. For locally built images, skip the `pull` command in the startup sequence below. Do not download from `main` when deploying a tagged release. Retain your existing environment settings and secrets.
+- Download the updated Compose file, environment template, and `scripts/upgrade-postgres.mjs` from the **exact same release tag or full commit**. Use the `PARCELIS_REF` selected in the [modular](deploy-with-docker-compose.md#setting-up-parcelis) or [single-image](deploy-with-docker-compose-single-image.md#running-with-docker-compose) deployment guide. The current deployment files use `latest` for Parcelis application images; `PARCELIS_VERSION` is no longer used. For local builds, tag each Parcelis image referenced by the selected Compose file as `latest` and skip the `pull` command in the startup sequence below. The modular worker uses `parcelis/worker:latest`; the single-image worker remains in `parcelis/parcelis:latest`. Do not download from `main` when deploying a tagged release. Retain your existing environment settings and secrets.
 
 Download the helper using that same ref:
 
@@ -64,7 +65,9 @@ node scripts/upgrade-postgres.mjs -- -f docker-compose-dev.yml
 node scripts/upgrade-postgres.mjs --execute --backup-dir ./postgres18-backup -- -f docker-compose-dev.yml
 ```
 
-If you originally used `docker compose -p NAME`, include the same `-p NAME` after `--` in every command. The backup directory must not already exist. Backups contain private application data: keep them secure and copy the completed backup off-host.
+If you originally used `docker compose -p NAME`, include the same `-p NAME` after `--` in every command. The backup directory must not already exist and must be within the directory
+from which you run the helper. Existing ancestor symlinks must also resolve within
+that directory; links to external backup locations are rejected. Backups contain private application data: keep them secure and copy the completed backup off-host.
 
 The helper:
 
@@ -118,3 +121,5 @@ To return to PostgreSQL 16 before accepting application writes on 18, stop the u
 After accepting writes on 18, switching back to the old volume discards those new writes. Keep 18 as the source of truth and arrange data reconciliation or recovery; do not promise an automatic downgrade. Retain both volumes and backups until the upgrade is accepted and your retention period has passed.
 
 For external databases, rehearse the upgrade on a restored copy, take a final backup after stopping writers, upgrade through the provider, and confirm the endpoint and credentials before applying Parcelis migrations. This helper only supports the supplied local Docker named-volume layout.
+
+See [Back up and recover Parcelis](backup-and-recovery.md) for the recovery exercise and production readiness checklist.

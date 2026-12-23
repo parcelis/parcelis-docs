@@ -50,7 +50,7 @@ For organization-level settings, choose **TLS** for implicit TLS or **STARTTLS**
 
 ## Verify delivery
 
-After starting the application with the new environment values, use **Settings → Organization → Email** and select **Send test email** after saving an organization configuration. If the organization has no saved configuration, account verification and password reset messages use the deployment SMTP values.
+After starting the application with the new environment values, use **Settings → Organization → Email** and select **Send test email** after saving an organization configuration. If the organization has no saved configuration, account verification, password reset, and account security notices use the deployment SMTP values.
 
 Do not commit `.env` or `.env.production` files containing SMTP credentials or encryption keys.
 
@@ -58,9 +58,15 @@ Do not commit `.env` or `.env.production` files containing SMTP credentials or e
 
 For accounts with a default organization, account verification and password reset emails are recorded in PostgreSQL before they are sent. A scheduled email remains there until its due time, so a Redis outage does not erase the pending work. The worker dispatches due events to BullMQ and checks about once a minute for dispatched emails whose Redis job is missing. It restores those jobs using the original job ID. Legacy accounts without a default organization still use direct SMTP delivery and do not have this outbox recovery.
 
+Confirmed sign-in email changes queue a security notice to the previous address. Completed password changes
+and resets queue one to the current sign-in address. Parcelis records the notice in the same PostgreSQL
+transaction as the account change. It uses the account's default organization for delivery, or an existing
+organization membership when no default is set. An administrator must add accounts without an organization
+to one before those users can change their sign-in email or change or reset their password.
+
 ```mermaid
 flowchart LR
-    A["Account email requested"] --> B["PostgreSQL saves<br/>token + email work"]
+    A["Account email requested or security change completed"] --> B["PostgreSQL saves<br/>account change or token + email work"]
     B -->|"When due"| C["Dispatcher"]
     C --> D["Redis job<br/>with stable ID"]
     D --> E["Email worker"]
@@ -75,8 +81,10 @@ flowchart LR
     J -->|"Restore using same ID"| D
 ```
 
-The worker renders account verification and password-reset notifications with the Parcelis email templates before sending them. Older queued notifications with a plain-text body remain deliverable. The worker makes up to three delivery attempts. Temporary SMTP and database failures are retried with exponential backoff; permanent SMTP failures and invalid email settings stop immediately. The delivery record tracks attempts and ends as `sent` or `failed`.
+The worker renders account verification, password-reset links, and account security notices with Parcelis email templates before sending them. Older queued notifications with a plain-text body remain deliverable. The worker makes up to three delivery attempts. Temporary SMTP and database failures are retried with exponential backoff; permanent SMTP failures and invalid email settings stop immediately. The delivery record tracks attempts and ends as `sent` or `failed`.
 
-When rolling out this version, deploy the updated worker before the API. Older workers reject notification jobs with the new template field, so deploying the API first would prevent verification and password-reset emails from being delivered.
+Deploy the updated worker before the API. Older workers reject queued messages that use the new password-change notice template.
 
 Recovery avoids adding another queued job when the original still exists. Email delivery is nevertheless **at least once**: if an SMTP server accepts an email immediately before the worker loses its progress record, a recovered job can send that email again. Parcelis cannot guarantee exactly one email across an SMTP and Redis failure.
+
+See [Back up and recover Parcelis](backup-and-recovery.md) for the recovery exercise and production readiness checklist.

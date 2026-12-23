@@ -98,7 +98,9 @@ const sidebars: SidebarsConfig = {
         "Deployment/deploy-with-docker-compose",
         "Deployment/deploy-with-docker-compose-single-image",
         "Deployment/upgrade-postgresql",
+        "Deployment/backup-and-recovery",
         "Deployment/email-configuration",
+        "Deployment/installation-identity",
         "Deployment/status-monitor",
         "Deployment/api-token-rollout"
       ]
@@ -126,6 +128,8 @@ const sidebars: SidebarsConfig = {
       },
       "items": [
         "API Reference/api-authentication",
+        "API Reference/outbound-webhooks",
+        "API Reference/tenant-re-rental-status",
         ...apiSidebar
       ]
     }

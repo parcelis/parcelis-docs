@@ -17,6 +17,57 @@ The web app and API run as separate processes. Browsers use the web origin's
 `/trpc` paths; the development and deployment proxies forward those requests to
 the API. Background workers run independently of API request handlers.
 
+## Docker runtime images
+
+The modular stack uses `parcelis/apps:latest` for web and API processes managed by
+Supervisor. Nginx runs only in the separate `parcelis/proxy` image, which routes directly
+to `app-service:3001` for web and `app-service:4000` for API, tRPC, and the job dashboard.
+`/healthz` forwards to API health. Documentation routing follows the selected proxy
+configuration; when `docs-service` is present, `/docs/` reaches that container.
+
+```mermaid
+flowchart LR
+    Browser --> Proxy[Proxy nginx]
+    subgraph Apps[Apps container]
+        Web[Web: port 3001]
+        API[API: port 4000]
+    end
+    Proxy --> Web
+    Proxy --> API
+```
+
+The app binds both listeners to the container network, and the supplied modular Compose
+file publishes only the proxy HTTP port. The app health check requests both processes
+directly; the proxy checks routed web/API responses and waits for app health before startup.
+These are HTTP liveness and routing checks, not full dependency readiness.
+
+`API_INTERNAL_PORT` defaults to `4000`; custom modular builds must pass the same argument
+to app and proxy. Both application targets set `API_INTERNAL_URL` to the matching loopback
+API address so web middleware can validate organization access. Modular API requests now
+pass through one nginx hop. The supplied production environment and Compose configuration
+use `API_TRUST_PROXY_HOPS=1`; existing deployments must update a saved value of `2` for this
+path. Additional trusted proxies require a count matching the actual topology.
+
+The optional single-image target retains bundled nginx on port `3000` and its own Supervisor
+configuration with loopback web/API listeners. The [deployment guide](../Deployment/deploy-with-docker-compose.md#moving-to-direct-proxy-routing)
+explains paired app/proxy upgrades and rollback. Background processing remains in the
+existing `parcelis/worker:latest` image.
+
+`Dockerfile.app` reuses its existing `worker-build` stage for an independent
+`worker` runtime target. It contains the compiled worker and shared database,
+email, and jobs packages with production dependencies. It excludes the web/API
+builds, docs, nginx, and Supervisor. Node runs directly so it receives shutdown
+signals; modular Compose allows 25 seconds before forced termination. The worker
+handles outbox dispatch, account-email delivery, scheduled lease changes, retries,
+and recovery. Existing Redis heartbeats and canary jobs report processing health;
+the image has no web HTTP health check.
+
+The `single-image` target retains its bundled worker. Its application, migration,
+and worker containers all use `parcelis/parcelis:latest`; its worker container
+starts with `pnpm --filter @parcelis/worker start`. It does not require the dedicated
+worker image. Both deployment Compose files use `latest` for Parcelis application
+images and no longer read `PARCELIS_VERSION`.
+
 ## API routes
 
 | Path             | Purpose                                                           |

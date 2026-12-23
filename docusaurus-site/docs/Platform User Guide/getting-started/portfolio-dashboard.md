@@ -6,9 +6,9 @@ The Portfolio dashboard is the default landing page. Use it to quickly understan
 
 ## What You Can See
 
-- Portfolio occupancy across all tracked units.
+- Portfolio occupancy across saved, unarchived units at non-archived properties. A unit counts as occupied once when it has an active or notice lease.
 - Total properties and active leasing count.
-- Occupied units and total unit count.
+- Occupied units and actual unit count. Set planned capacity in the property drawer.
 - Monthly rent roll summary.
 - Priority operational tasks.
 - A compact property snapshot table.
