@@ -100,6 +100,7 @@ const sidebars: SidebarsConfig = {
         "Deployment/upgrade-postgresql",
         "Deployment/backup-and-recovery",
         "Deployment/email-configuration",
+        "Deployment/paypal-invoice-payments",
         "Deployment/installation-identity",
         "Deployment/status-monitor",
         "Deployment/api-token-rollout"
