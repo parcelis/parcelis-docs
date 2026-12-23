@@ -59,32 +59,6 @@ Missing fields show **Not provided**. If no contact details are configured, the 
 **No contact information has been provided.** Organization administrators can update these details in
 the organization's General settings.
 
-### Currency
-
-**Currency** shows the saved operating currency as a code and name, initially **USD — US Dollar**.
-USD is currently the only supported option and is already selected; no selection is required.
-Available choices and permission to change currency come from the server. When additional currencies
-are supported, eligible owners and administrators can select one and choose **Update organization**.
-Members see the saved value read-only.
-
-Once monetary records use the currency, it becomes permanently read-only with an explanation.
-Clearing amounts or deleting records does not unlock it. Eligibility is checked again on save;
-if another session saves monetary data first, the rejection keeps your entered organization
-details available for retry. Failed saves do not activate an unsaved currency selection.
-Successful saves refresh the saved currency and monetary amounts. Switching organizations loads
-that workspace's currency before showing its monetary screens. If currency loading fails,
-select **Retry loading currency** to load it again; monetary screens remain hidden until it succeeds.
-If a refresh fails after saving settings, the saved changes remain in place. Retry loading currency
-before continuing; a rejected save keeps your entered settings available after the retry.
-
-Enter unit rates, application income, rent, deposits, invoices, payments, and allocations in major
-units of the displayed currency. For USD, enter `12.34` for twelve dollars and thirty-four cents.
-Inputs reject excess nonzero decimal places and amounts above the supported storage limit rather
-than rounding them. Existing lease and invoice amounts retain their saved record currency.
-
-Currency is independent of browser locale, dates, timezone, addresses, and payment methods.
-Parcelis does not perform exchange-rate conversion or mixed-currency billing.
-
 ### API tokens
 
 Open **Settings → Organization → API tokens** to manage integration credentials for
