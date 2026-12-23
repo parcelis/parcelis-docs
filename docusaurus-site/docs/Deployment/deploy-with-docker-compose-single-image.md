@@ -2,9 +2,7 @@
 title: Deploy with the Single-Image Docker Build
 slug: /deploy-with-docker-compose-single-image
 ---
-Parcelis publishes an optional **single application image**, `parcelis/parcelis`, that bundles the web app, API, worker, and nginx edge routing into one application image. This is not a single-container deployment: PostgreSQL, Redis, and S3-compatible object storage (such as MinIO) remain separate services. The published `parcelis/apps` and `parcelis/proxy` modular images continue to be published alongside it.
-
-PostgreSQL, Redis, and S3-compatible object storage (such as MinIO) remain external services. Database migrations are still an explicit deployment step.
+Parcelis publishes an optional **single application image**, `parcelis/parcelis`, that bundles the web app, API, worker, nginx, PostgreSQL 18, Redis 8, and MinIO into one container. The published `parcelis/apps` and `parcelis/proxy` modular images continue to be published alongside it.
 
 :::danger
 **Existing PostgreSQL 16 installations**
@@ -23,39 +21,34 @@ Use the modular [Docker Compose stack](deploy-with-docker-compose.md#setting-up-
 
 ## Image name and tags
 
-The image is published from each GitHub release with its version tag. Use a release that includes documentation removal, or build from the matching application checkout. The environment template leaves `PARCELIS_VERSION` empty so deployment fails until a compatible tag is selected.
+The Compose file uses `parcelis/parcelis:latest` by default. Published tags are multi-architecture manifests for `linux/amd64` and `linux/arm64`, and Docker pulls the matching variant automatically.
 
-| Image               | Tag examples       |
-| ------------------- | ------------------ |
-| `parcelis/parcelis` | `local-docs-independent` |
-
-Until a compatible release is published, build from a checkout containing the documentation removal and set `PARCELIS_VERSION=local-docs-independent` in `.env.production`:
+If you build locally, tag your image as `parcelis/parcelis:latest` before running Compose:
 
 ```bash
-docker build --target single-image -f Dockerfile.app -t parcelis/parcelis:local-docs-independent .
+docker build --target single-image -f Dockerfile.app -t parcelis/parcelis:latest .
 ```
-
-Skip `pull` when using this local image.
 
 ## Required environment variables
 
-The single application image expects the same environment variables as the modular `parcelis/apps` service:
+The single-container Compose flow reads `.env.single-image`:
 
 | Variable                                     | Purpose                                                                                                                                                          |
 | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `DATABASE_URL`                               | PostgreSQL connection string                                                                                                                                     |
 | `WEB_ORIGIN`                                 | Public origin used for CORS and the web app                                                                                                                      |
-| `NEXTAUTH_URL`                               | Required public application URL; only the supplied Compose files default it to `WEB_ORIGIN`                                                                      |
-| `NEXTAUTH_SECRET`                            | Required secret for encrypted authentication cookies                                                                                                             |
+| `NEXTAUTH_URL`                               | Optional override for the public application URL; defaults to `WEB_ORIGIN` when unset                                                                            |
+| `NEXTAUTH_SECRET`                            | Optional. Leave blank to generate and persist it under `/data/secrets/nextauth`                                                                                 |
 | `EMAIL_FROM`                                 | Sender address for password reset emails                                                                                                                         |
-| `EMAIL_SETTINGS_ENCRYPTION_KEY`              | Base64-encoded 32-byte secret encrypting saved organization SMTP credentials. Keep it stable across restarts; changing it prevents decrypting existing passwords |
+| `EMAIL_SETTINGS_ENCRYPTION_KEY`              | Optional. Leave blank to generate and persist it under `/data/secrets/email`; keep it stable once set                                                            |
+| `WEBHOOK_ENDPOINT_ENCRYPTION_KEY`            | Optional. Leave blank to generate and persist it under `/data/secrets/webhook`; keep it stable once set                                                          |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`      | SMTP server connection settings                                                                                                                                  |
 | `SMTP_USER`, `SMTP_PASSWORD`                 | SMTP authentication credentials                                                                                                                                  |
-| `S3_ENDPOINT`, `S3_PUBLIC_ENDPOINT`          | S3-compatible endpoint URLs                                                                                                                                      |
-| `S3_BUCKET`                                  | Object storage bucket for uploaded images                                                                                                                        |
-| `S3_REGION`                                  | Region for the object storage bucket                                                                                                                             |
-| `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`   | Object storage credentials                                                                                                                                       |
-| `REDIS_HOST`, `REDIS_PORT`, `REDIS_PASSWORD` | Redis connection used by the API and worker job queues                                                                                                           |
+
+Set external-service overrides only when you do not want a bundled service:
+
+- PostgreSQL: `DATABASE_URL`
+- Redis: `REDIS_URL` or `REDIS_HOST`/`REDIS_PORT` (+ `REDIS_PASSWORD` when required)
+- S3-compatible storage: `S3_ENDPOINT` (+ related S3 settings)
 
 ## Required working directory
 
@@ -103,53 +96,45 @@ docker run --rm \
 
 ## Running with Docker Compose
 
-Choose the exact release tag or full commit for your deployment. Download the single-image Compose file and environment template from that same revision:
+Use the Compose file and single-image environment template from the same application revision:
 
 ```bash
-PARCELIS_REF='<release-tag-or-full-commit>'
-curl -fL "https://raw.githubusercontent.com/parcelis/parcelis/${PARCELIS_REF}/docker-compose-single-image.yml" -o docker-compose-single-image.yml
-curl -fL "https://raw.githubusercontent.com/parcelis/parcelis/${PARCELIS_REF}/.env.production.example" -o .env.production.example
+cp .env.single-image.example .env.single-image
+# edit .env.single-image with your production values
+
+docker compose -f docker-compose-single-image.yml up -d --wait
 ```
 
-Replace the placeholder before running these commands. Set the required `PARCELIS_VERSION` in `.env.production` to a release image tag that includes the documentation removal, or the tag assigned to the locally built `parcelis/parcelis` image from the selected commit. Older releases must use their matching deployment files. This value is a tag only, such as `local-abc123`, not a full image reference. The application, migration, and worker services all use `parcelis/parcelis` with that same tag. For a locally built image, skip the `pull` command below. Use the same `PARCELIS_REF` for the [PostgreSQL migration helper](upgrade-postgresql.md#before-migrating-to-postgresql-18); do not mix tagged deployment files with downloads from `main`.
+The stack starts one `app-service` container and mounts a named `parcelis-data` volume at `/data`. On startup, the entrypoint:
 
-For a new installation, configure the environment file and start the stack. Existing deployments must retain their saved `.env.production` and secrets.
-
-```bash
-cp .env.production.example .env.production
-# edit .env.production with your production values
-
-docker compose --env-file .env.production -f docker-compose-single-image.yml pull
-docker compose --env-file .env.production -f docker-compose-single-image.yml up -d --remove-orphans
-```
-
-The single application image Compose stack will:
-
-- Run the `migrate-service` job from the same `parcelis/parcelis` image before the application container starts.
-- Run the `minio-init-service` job to create the object storage buckets and upload the public brand assets.
-- Start `app-service` once both jobs have completed successfully and the database and object storage are ready.
-- Start `worker-service` from the same `parcelis/parcelis` image to process background jobs once migrations are applied and Redis is healthy.
-
-`app-service` exposes the web app at `/`, tRPC at `/trpc/*`, the public API at `/api/*`, and the job dashboard at `/admin/jobs/` on the configured `APP_PORT` (default `3000`). Legacy `/docs/` links redirect to `https://docs.parcelis.dev/`.
+- selects bundled or external PostgreSQL/Redis/S3 independently from environment settings
+- applies `prisma migrate deploy` before starting `api`, `web`, and `nginx`
+- initializes bundled MinIO buckets and bundled Redis/PostgreSQL data when those services are enabled
+- starts the bundled worker by default when any bundled service is in use (set `PARCELIS_RUN_WORKER=false` to disable)
 
 ## Upgrading and running migrations
 
 The NextAuth upgrade removes the database `Session` table. Previous application instances still query it, so use a maintenance window. Back up PostgreSQL, remove every application replica from your load balancer, and wait for in-flight requests to finish. Stop all old application and worker instances, including those on other hosts, before applying migrations. Keep PostgreSQL, Redis, and object storage running.
 
-For Compose deployments:
+For Compose deployments, update the image and recreate:
 
 ```bash
-docker compose --env-file .env.production \
-  -f docker-compose-single-image.yml pull
-docker compose --env-file .env.production \
-  -f docker-compose-single-image.yml stop app-service worker-service
-docker compose --env-file .env.production \
-  -f docker-compose-single-image.yml run --rm --no-deps migrate-service
-docker compose --env-file .env.production \
-  -f docker-compose-single-image.yml up -d --remove-orphans
+docker compose -f docker-compose-single-image.yml pull
+docker compose -f docker-compose-single-image.yml up -d --remove-orphans
 ```
 
-For standalone Docker deployments, pull the new image, drain traffic, and stop `parcelis-single-image` and every separate worker or application replica. Run the migration command from [Running with Docker](#running-with-docker), then recreate the application and worker containers from the new image with the saved environment settings.
+If you are moving from the legacy single-image stack with separate `postgres18-data`, `minio-data`, and `redis-data` volumes, copy them into the new `/data` layout before first startup:
+
+```bash
+docker run --rm \
+  -v postgres18-data:/from-postgres \
+  -v minio-data:/from-minio \
+  -v redis-data:/from-redis \
+  -v parcelis-data:/to \
+  alpine sh -euxc 'mkdir -p /to/postgres /to/minio /to/redis && cp -a /from-postgres/. /to/postgres/ && cp -a /from-minio/. /to/minio/ && cp -a /from-redis/. /to/redis/'
+```
+
+Keep the same `NEXTAUTH_SECRET`, `EMAIL_SETTINGS_ENCRYPTION_KEY`, and `WEBHOOK_ENDPOINT_ENCRYPTION_KEY` values so existing encrypted settings and sessions remain readable.
 
 If migration fails, keep application traffic disabled until the failure is resolved. Restore traffic only after the new application passes health checks. Users must sign in again. The previous release cannot run against the migrated database; reverting requires restoring the pre-upgrade database backup.
 
