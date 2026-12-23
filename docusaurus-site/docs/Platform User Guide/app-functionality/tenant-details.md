@@ -32,6 +32,10 @@ last-updated details), and primary emergency contact. Select the emergency conta
 The Collection card summarizes current and past-due invoices and collected rent when lease data exists. Use
 **View All Invoices** or an invoice identifier to open the corresponding invoice view.
 
+The invoice list follows the tenant's invoice assignments, including invoices from past leases and
+invoices that remain assigned after the tenant moves out. For a shared invoice, the balance shown is
+the amount still due on the whole invoice.
+
 ## Lease History
 
 Lease History lists each lease identifier, property, unit, lease term, monthly rent, and lease status. Select a lease identifier to open its lease detail page, or select a property name to open

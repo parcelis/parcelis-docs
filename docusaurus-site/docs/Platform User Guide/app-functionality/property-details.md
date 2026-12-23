@@ -16,6 +16,9 @@ Property detail pages summarize saved, unarchived units, occupied units, vacant 
 
 The Units section shows units with their current lease status and the assigned tenant where lease data exists. Use the status selector to show vacant units or a specific lease status. The available status options come from the property API. The Leases section shows attached lease records, including unit, tenant, dates, status, monthly rent, overdue balance, email, and phone when available.
 
+The property view and directory use the organization's local calendar date to calculate overdue balances.
+An unpaid invoice counts as overdue starting the day after its due date. Voided invoices are excluded.
+
 ## Property Contact
 
 If contact information was added, the Property Contact section shows contact name, email, phone, and address.
