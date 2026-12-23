@@ -29,6 +29,26 @@ links to Tenants, Leases, and Income, where you can manage the sample records an
 For local development, see [Contributor Setup](../../For%20contributors/contributor-getting-started.md) for
 command-line seeding and instructions for running a separate seed-managed database.
 
+## Recover the initial administrator email
+
+If you cannot access the mailbox used for first-run setup, a deployment operator can correct the
+pending administrator's email address. From the application source checkout, make sure
+`DATABASE_URL` points to the installation database and run:
+
+```bash
+node --env-file-if-exists=.env packages/db/prisma/recover-setup-email.mjs old@example.com new@example.com
+```
+
+For the modular Docker Compose deployment, run the command in the application service:
+
+```bash
+docker compose --env-file .env.production exec app-service node packages/db/prisma/recover-setup-email.mjs old@example.com new@example.com
+```
+
+Replace the two addresses with the original address and the replacement. Sign in with the
+replacement address and your original password, then select **Resend verification email**.
+Open the new link to finish setup. Earlier verification links are invalidated.
+
 ## Sign out
 
 Sign out is available from the **My Account** menu at the bottom of the sidebar. Signing out clears this browser's session cookie and signs out other open tabs in the same browser.
