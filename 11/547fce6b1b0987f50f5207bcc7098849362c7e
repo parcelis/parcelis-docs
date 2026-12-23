@@ -1,0 +1,21 @@
+docusaurus-site/docs/Deployment/deploy-with-docker.md
+  s_17a63772171232::t_f9ab568606e2a5 51
+docs/Deployment/deploy-with-docker.md
+  s_17a63772171232::t_be951a25732563 52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "11547fce6b1b0987f50f5207bcc7098849362c7e",
+  "prompts": {},
+  "sessions": {
+    "s_17a63772171232": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "b5c521c4-b798-4b61-883a-1d6b7b685aa4",
+        "model": "unknown"
+      },
+      "human_author": "scoobs-mystery-bytes <15992407+scoobs-mystery-bytes@users.noreply.github.com>"
+    }
+  }
+}
