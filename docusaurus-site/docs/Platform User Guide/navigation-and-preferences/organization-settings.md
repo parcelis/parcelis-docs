@@ -145,3 +145,12 @@ for the event. Parcelis queues another attempt with the original event ID and pa
 
 See [Receive outbound webhooks](../../API%20Reference/outbound-webhooks.md) for the
 payload, test flag, and signature verification.
+
+## Leasing settings
+
+Open **Settings → Leasing → General** below **Invoicing**. Organization owners and administrators can change
+**Allow partial invoice payments**. The switch starts enabled. When enabled, each lease can accept partial
+payments or require payment in full. Turning it off requires new payments to cover the full remaining
+balance. Staff with invoice permissions can still record payments already received outside Parcelis.
+Existing lease preferences are saved and take effect again when you
+re-enable the setting. New leases created while it is off start with partial payments turned off.

@@ -110,6 +110,14 @@ transfer unit occupancy without double counting. The draft and new invoices use 
 lease's currency when it has one. When resuming an older renewal draft saved without a
 reason, enter the reason before finalizing.
 
+## Change partial payments
+
+On the **Leases** dashboard, open the lease row’s **Actions** menu and select **Edit Lease**. Select or
+clear **Allow partial payments**, then save. To turn it on, first enable the organization’s
+**Allow partial invoice payments** setting under **Settings → Leasing → General**. You can clear
+a saved lease preference while the organization setting is off. Save the change to keep partial
+payments off for that lease if the organization enables them again.
+
 ## Amend a Finalized Lease
 
 Choose **Edit Lease** to revise rent, the due day, or the end date of a fixed term. Choose
