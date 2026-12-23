@@ -50,12 +50,13 @@ lease-derived Active or Past status.
 
 ## Delete a Tenant
 
-Select **Actions → Delete Tenant** on the detail page only when the tenant should be
-permanently removed. Parcelis asks for confirmation. This action cannot be undone.
+Select **Actions → Delete Tenant** on the detail page to permanently remove an eligible tenant. Parcelis blocks
+deletion when the tenant has a finalized lease or billing history. If the tenant is active or past and you have
+permission to archive tenants, select **Archive instead** in the delete dialog to preserve the record and its history.
 
-Tenants with payment history and the last current or scheduled resident of a finalized
-lease cannot be deleted. Finalized lease records are preserved; only drafts left without
-residents are removed. Archive the tenant instead when their history must remain available.
+If the tenant is assigned to an unbilled draft lease, deletion requires permission to delete leases. Parcelis
+removes the tenant's assignment and keeps the draft and any other tenant assignments.
+
 
 
 The tenant directory's **Edit** action is available only with **Tenants → Edit**.
