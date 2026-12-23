@@ -180,6 +180,10 @@ it is continuing month to month; continued tenancies can end after the original
 fixed-term date. Archived
 leases must first be unarchived, and ended leases cannot be terminated again.
 
+For a lease that already has a recorded end, see [Correct a Recorded Lease End](./lease-details.md#correct-a-recorded-lease-end).
+The source lease must end before a finalized renewal starts. After canceling that renewal before move-in,
+you can extend the source lease into the released dates if the unit and billing checks pass.
+
 Lease activity records settings, household changes, renewal creation, and termination
 reasons alongside lifecycle transitions. Invoice IDs in termination activity are hidden
 from readers without **Invoices → View**; the stored audit record retains them.
