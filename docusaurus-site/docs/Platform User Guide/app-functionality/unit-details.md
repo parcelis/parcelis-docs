@@ -36,6 +36,13 @@ The unit filter is included in the URL, so it remains selected after reloading o
 Use the Income dashboard's filters to change or clear the unit selection.
 **View All** is available only when you have both Invoices View and Leases View permissions.
 
+## Lease eligibility for archived units
+
+Use **Actions → Archive Unit** to remove a unit from new lease selections. You can archive a unit with
+a scheduled, active, or notice-period lease. Existing leases and outstanding balances remain in effect.
+Use **Unarchive Unit** to restore the unit. Before assigning it to a lease, make sure its property is
+also unarchived. Both actions require Units Archive permission.
+
 ## Edit a Unit
 
 On a unit page, select **Edit Unit**. Parcelis opens the property drawer directly on the selected unit's expanded **Unit Details** card. Update the unit fields, then select **Save** to apply the changes.

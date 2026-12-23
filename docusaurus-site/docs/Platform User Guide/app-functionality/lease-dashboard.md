@@ -56,6 +56,8 @@ they are completed. Creating a completed lease requires permission to create bot
 Units with an active or notice-period lease are unavailable for a new lease. A lease with no end date is displayed as
 **Month-to-month**.
 
+If a property, unit, or resident was archived while a draft was open, restore or replace the archived selection
+before finalizing. A unit can be selected again once both the property and the unit are unarchived and the usual lease checks pass.
 
 ## Listing row actions
 

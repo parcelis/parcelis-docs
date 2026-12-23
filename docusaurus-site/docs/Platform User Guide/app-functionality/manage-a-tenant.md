@@ -48,6 +48,10 @@ Select **Actions → Archive Tenant** on the detail page to remove a tenant from
 history. Filter the directory for Archived tenants and select **Unarchive Tenant** to return an archived tenant to their
 lease-derived Active or Past status.
 
+Scheduled, active, and notice-period leases and their outstanding balances remain in effect when you
+archive a tenant. Unarchive the tenant before selecting them for a new lease or adding them to an
+existing lease.
+
 ## Delete a Tenant
 
 Select **Actions → Delete Tenant** on the detail page only when the tenant should be
