@@ -119,6 +119,8 @@ docker run -d --name parcelis-worker --stop-timeout 25 \
 
 Apply database migrations before starting either container. The worker starts Node directly, exposes no public port, and reports readiness through Redis heartbeats and canary jobs in the [status monitor](status-monitor.md). A running container alone does not confirm job processing. Keep `EMAIL_SETTINGS_ENCRYPTION_KEY` identical to the API's saved key. It has no web HTTP health check. The single-image deployment runs its worker container from `parcelis/parcelis:latest` with `pnpm --filter @parcelis/worker start`.
 
+When the all-in-one image runs its bundled worker in the application container, it gives the worker a brief startup window before opening the HTTP port. The container starts serving HTTP and logs a warning if the worker fails to start or misses that window. Check background processing in the [status monitor](status-monitor.md).
+
 ## Upgrading an existing deployment
 
 The NextAuth upgrade removes the database `Session` table. Previous application instances still query it, so use a maintenance window. Back up PostgreSQL, drain traffic from every application replica, and wait for in-flight requests to finish. Stop `parcelis-app` and every other old application and worker instance before applying migrations. Keep PostgreSQL, Redis, and object storage running.
