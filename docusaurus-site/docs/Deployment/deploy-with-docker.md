@@ -97,6 +97,16 @@ For a single-image deployment that bundles the web app, API, worker, and nginx r
 If you are planning to run Parcelis in a production environment, update the values for the database, object storage, and authentication settings before you expose the service publicly. Use strong, unique credentials and keep them out of shell history and version control.
 :::
 
+## Test the Render Blueprint
+
+The Parcelis repository includes a `render.yaml` Blueprint for testing the all-in-one image on Render. It creates one web service with the web app, API, worker, PostgreSQL, Redis, and MinIO. Start with a fresh test disk. The mounted `/data` disk holds the database, queue data, uploads, and generated secrets. Keep that disk when redeploying the same installation.
+
+1. In Render, create a Blueprint from a repository and branch containing the Parcelis `render.yaml`. Review the web service plan and persistent disk. [Render Blueprint setup](https://render.com/docs/infrastructure-as-code#setup)
+2. Provide the requested SMTP settings to enable first-administrator verification and transactional email. [Email configuration](email-configuration.md)
+3. Deploy the Blueprint and wait for Render to report Live. Render checks `/api/v1/ready` for API dependencies. Review the service logs and verify background processing in the [status monitor](status-monitor.md). [Render health checks](https://render.com/docs/health-checks)
+
+The Blueprint pulls a prebuilt image from Docker Hub. After publishing an updated image to the configured tag, trigger a manual deploy from the Render service. Verify that the worker starts and that client IP detection and rate limiting behave as expected on every enabled ingress path. Check the bundled database logs for recurring invalid startup packets. [Image-backed deployments](https://render.com/docs/deploying-an-image)
+
 ## Background worker
 
 The modular application image excludes the worker. Start the dedicated worker on the same Docker network as PostgreSQL and Redis, using the saved email settings from the app. Add `--network` with that network's name to the examples when using container hostnames. Export the saved database, Redis, and email settings before starting the worker:
