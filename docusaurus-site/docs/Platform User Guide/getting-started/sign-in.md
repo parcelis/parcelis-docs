@@ -35,6 +35,19 @@ Sign out is available from the **My Account** menu at the bottom of the sidebar.
 
 Sessions use a seven-day lifetime that NextAuth can renew when checking the session. There is no inactivity timeout. If your session expires, sign in again.
 
+## Sign in to the tenant portal
+
+Open `/portal/login` on your Parcelis site. Enter the email and password for your tenant portal account, then select
+**Sign in**. The overview shows your linked tenant profiles and their organizations. Select **Sign out** at the top
+of the page when you are finished.
+
+The staff workspace and tenant portal use separate accounts. Signing into either replaces the current browser
+session. Account invitations and password recovery for tenant portal accounts are planned for a follow-up.
+
+For local development, set `SEED_TENANT_PORTAL_PASSWORD` in your local environment to a unique password of at least
+12 characters and run `pnpm db:seed:demo` with `ENVIRONMENT=development`. Sign in at `/portal/login` as
+`maya.ellis@example.com` with that password. Later seed runs preserve the existing portal account and password.
+
 ## Reset a forgotten password
 
 Select **Forgot your password?** beneath the sign-in button, then enter your email address. If an active account uses
