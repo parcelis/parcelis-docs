@@ -1,0 +1,19 @@
+"docusaurus-site/docs/Platform User Guide/getting-started/sign-in.md"
+  s_4f9e2787d7b18c::t_fc47d31e798532 38-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "943171bdfe6de72c60aeeb2f5c59a3c7f8cfd68f",
+  "prompts": {},
+  "sessions": {
+    "s_4f9e2787d7b18c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b0e8-6efc-7f93-ba11-a4e172e572b0",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "scoobs-mystery-bytes <15992407+scoobs-mystery-bytes@users.noreply.github.com>"
+    }
+  }
+}
