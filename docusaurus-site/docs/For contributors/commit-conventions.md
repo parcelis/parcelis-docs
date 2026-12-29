@@ -49,4 +49,11 @@ Open the Gitleaks check's **Details** and expand the failed scan step to inspect
 findings or setup error. Same-repository PRs also receive review comments for detected
 secrets; fork and Dependabot PRs show findings in redacted logs.
 
+## Scheduled PR merges
+
+Approved PRs targeting the default branch are eligible for squash merge at 6 a.m.
+and 6 p.m. Central time. GitHub Actions skips drafts and PRs that are still blocked
+by branch requirements. They are reconsidered on the next run. Parcelis Bot comments
+on each PR after a successful scheduled merge.
+
 For the complete contributor policy, see the repository's [CONTRIBUTING.md](https://github.com/parcelis/parcelis/blob/main/CONTRIBUTING.md).
