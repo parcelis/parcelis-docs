@@ -1,4 +1,4 @@
-name: PR dependencies
+name: dependencies-action-plus
 
 on:
   schedule:
@@ -13,6 +13,21 @@ permissions:
   pull-requests: write
 
 jobs:
+  dependencies_action_plus:
+    if: >-
+      github.event_name == 'pull_request_target' ||
+      (github.event_name == 'issue_comment' &&
+       github.event.issue.pull_request && github.event.sender.type != 'Bot')
+    permissions:
+      issues: write
+      pull-requests: write
+    runs-on: ubuntu-latest
+    name: dependencies-action-plus
+    steps:
+      - uses: scoobs-mystery-bytes/dependencies-action-plus@7ae96d5f6a545e3b00f68feda55df5812464339c
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   check:
     if: >-
       github.event_name != 'issue_comment' ||
