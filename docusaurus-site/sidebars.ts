@@ -76,6 +76,7 @@ const sidebars: SidebarsConfig = {
             "Platform User Guide/navigation-and-preferences/sidebar",
             "Platform User Guide/navigation-and-preferences/profile",
             "Platform User Guide/navigation-and-preferences/organization-settings",
+            "Platform User Guide/navigation-and-preferences/leasing-settings",
             "Platform User Guide/navigation-and-preferences/email-settings",
             "Platform User Guide/navigation-and-preferences/users",
             "Platform User Guide/navigation-and-preferences/notifications",
