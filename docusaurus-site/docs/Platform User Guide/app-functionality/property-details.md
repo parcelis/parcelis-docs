@@ -30,3 +30,10 @@ within 90 days, estimated vacancy loss, and owner distribution.
 
 The property lease list and operating totals use the current rent and end date until a pending amendment
 takes effect. Lease history retains former residents while the current lease roster shows current residents.
+
+## Archived Units
+
+The unit list defaults to **Active units**. Use **Unit archive status** to show **Archived units**
+or **All units**; the lease-status filter can still narrow that view. Open an archived unit
+from this list to review its history or restore it using **Actions → Unarchive Unit**.
+Operational unit counts and occupancy exclude archived units; leases and receivables remain visible.
