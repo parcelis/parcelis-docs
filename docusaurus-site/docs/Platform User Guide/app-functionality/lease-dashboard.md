@@ -41,7 +41,7 @@ permanently locks the organization's currency. No exchange-rate conversion is ap
 A lease starting on or before the current date in the organization's timezone becomes **Active**. A later start date becomes **Scheduled**
 and does not count as current occupancy until activation. Parcelis checks the unit's lease dates before completing
 the draft. Completing it creates the full rent invoice schedule for a fixed term spanning at most 120 calendar months,
-or the first 12 calendar months for a month-to-month lease. A fixed term spanning more than 120 months cannot be
+or the configured initial projection for a month-to-month lease. The default projection is 12 calendar months. A fixed term spanning more than 120 months cannot be
 finalized. Scheduled leases receive their invoices at finalization; activation does not create another schedule.
 Partial first and last months are prorated. The wizard creates separate **Security deposit** invoices.
 A deposit with no payment stays outstanding. A recorded payment reduces its balance, and a full payment

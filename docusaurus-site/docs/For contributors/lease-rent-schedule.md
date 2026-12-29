@@ -2,7 +2,9 @@
 title: Lease Rent Schedule
 slug: /lease-rent-schedule
 ---
-The shared calculator in `@parcelis/schemas` plans monthly rent charges for a fixed lease term. The API and lease preview can use the same result. It does not write invoices; invoice persistence belongs to the lease finalization flow.
+The shared calculator in `@parcelis/schemas` plans monthly rent charges for fixed and open-ended leases. The API, lease preview, and worker use the same calculation; `@parcelis/db` writes rent invoices transactionally.
+
+The worker scans PostgreSQL at startup and periodically and also uses a recurring BullMQ job. It extends schedules in bounded batches, using the organization’s local calendar and configured schedule length. The lease stores the generated-through date and any reviewable failure. Duplicate jobs use the same invoice identities. Existing invoices are never rewritten by reconciliation; ambiguous history or overlapping invoices stop generation for review. Lease Details provides a permission-checked retry.
 
 ## Calendar periods and due dates
 
