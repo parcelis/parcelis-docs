@@ -218,3 +218,5 @@ docker compose --env-file .env.production up -d --pull never --remove-orphans
 ```
 
 If migration fails, keep application traffic disabled until the failure is resolved. After the new application passes health checks, restore traffic. Users must sign in again. The previous release cannot run against the migrated database; reverting requires restoring the pre-upgrade database backup.
+
+See [Back up and recover Parcelis](backup-and-recovery.md) for the recovery exercise and production readiness checklist.

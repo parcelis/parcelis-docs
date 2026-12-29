@@ -2,8 +2,8 @@
 title: Users
 slug: /users
 ---
-Open **Settings** from the sidebar to view the accounts created for the Parcelis workspace. The **Users** tab shows
-each account's name, email address, phone number, role, and account status.
+Open **Settings → Security → Users** to view the accounts created for the Parcelis workspace. The Users
+page at `/settings/security/users` shows each account's name, email address, phone number, role, and account status.
 
 Select **New user** in the page header to create an account, assign a role, and set a temporary password. Parcelis
 sends the user a verification link; the account remains pending until they open it. The Users
@@ -11,14 +11,22 @@ navigation item requires **Users** View. Roles with Users Create can create non-
 Archive, and Delete control the matching Actions-menu options. Administrators can create any role and always have
 every permission.
 
-Select a user row to open that user's profile. Organization administrators can update the profile's name, email
-address, and phone number.
+Select a user row to open that user's profile. Organization administrators can update the profile's name and
+phone number. The sign-in email is read-only. Users change it from [My Profile](./profile.md) by verifying the
+new address.
 
 Use the Actions menu to edit an account, disable or enable sign-in access, or permanently delete the account.
 Disabled accounts cannot sign in until they are enabled again.
 
-The **Roles** tab lists Administrator, Property Manager, Lease Manager, Maintenance, Property Owner, and Resident
-Manager roles. Select **Manage** to grant View, Create, Edit, Archive, and Delete permissions independently for
+A platform Administrator can open an active user's **Actions** menu and choose **Send reset link**.
+Parcelis queues a single-use link to the user's current sign-in address. The link expires in 30 minutes
+and replaces earlier reset links. The password and existing sessions change only after the user
+completes the reset. Pending accounts must verify their email first. Disabled accounts must be enabled
+before an administrator can send them a reset link.
+
+Open **Settings → Security → Roles** at `/settings/security/roles` to view Administrator, Property Manager,
+Lease Manager, Maintenance, Property Owner, and Resident Manager roles. Select **Manage** to grant View, Create, Edit,
+Archive, and Delete permissions independently for
 Properties, Units, Tenants, Leases, Applications, Maintenance, Invoices, and Users. Selecting a modifying action also
 enables View; clearing View clears the other actions for that area. The API enforces these permissions for reads,
 writes, archive and restore actions, and permanent deletion.

@@ -143,6 +143,11 @@ erDiagram
     Int organizationId FK
     Int legacyNoteId FK
     String email
+    RentAgain rentAgain
+    String rentAgainReason
+    DateTime rentAgainChangedAt
+    Int rentAgainChangedById FK
+    String rentAgainChangedByName
   }
   EmergencyContact {
     Int id PK
@@ -398,3 +403,19 @@ erDiagram
 ```
 
 The delivery's `(organizationId, outboxEventId)` foreign key requires its outbox event to belong to the same organization. Each outbox event has at most one delivery. Both tables also enforce organization-scoped idempotency keys.
+
+
+Tenant re-rental assessments are nullable until staff record a decision. The
+optional `rentAgainChangedById` references `User` with `ON DELETE SET NULL`;
+`rentAgainChangedByName` retains the author label. See the
+[tenant re-rental API contract](../API%20Reference/tenant-re-rental-status.md).
+
+
+The tenant author reference is indexed for user-deletion cleanup. The PostgreSQL
+migration `20261211010000_enforce_tenant_rent_again_reason` adds the
+`Tenant_review_requires_reason` CHECK constraint so direct database writes cannot
+save `REVIEW` without a nonblank reason. It uses PostgreSQL Unicode regular
+expressions matching the shared validation's trimmed whitespace. Prisma cannot
+represent this CHECK in `schema.prisma`; apply migrations when provisioning a
+database, since `prisma db push` alone does not install it. Other database
+providers would require an equivalent migration constraint.

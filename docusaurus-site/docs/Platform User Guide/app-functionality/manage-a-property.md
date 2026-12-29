@@ -34,6 +34,13 @@ Use **Actions → Add Note** in the property detail header to open the Notes dra
 preferences, access details, renewal reminders, or property-specific instructions. The drawer also includes a
 **Files** tab; file attachments are not available yet. Use a note's vertical actions menu to edit or delete it.
 
+Adding, editing, or deleting a property note records an activity event with the property name, acting user,
+time, and note ID. Deleting a note keeps its activity history. These events track the operation without
+storing copies of the note text. Activity queries refresh automatically after a successful note change.
+Changes through the legacy notes fields on the property create, update, and update-notes APIs are also logged.
+Saving identical note text does not add an activity event. Members without Properties View permission cannot
+retrieve property activity events, including through general or property-filtered activity requests.
+
 ## Archive a Property
 
 Archiving and unarchiving require Properties Archive permission. Use **Actions → Archive Property** to hide a property from the default property list without permanently deleting it. Archived properties can be found by filtering for archived records. For archived properties, use **Actions → Unarchive Property** to restore them to the active list.
@@ -41,3 +48,15 @@ Archiving and unarchiving require Properties Archive permission. Use **Actions �
 ## Delete a Property
 
 Deleting requires both Properties Delete and Units Delete permissions. Use **Actions → Delete Property** only when the property should be permanently removed and has no history. Properties with leases, invoices, applications, maintenance, notes, or activity must be archived so their records remain available. Parcelis asks for confirmation before deleting.
+
+## Change Operational Status
+
+Open **Edit Property**, choose **Operational Status**, then select **Next → Save**. Choose Active for normal
+operation, Leasing for marketing or lease preparation, or Maintenance for property work. Statuses are manual
+and do not automatically follow lease or ticket activity. Use the property directory's **Status** filter to find
+properties with the selected status. Archived properties must be unarchived through the existing action first.
+
+For API clients, `status` on property creation and update accepts `active`, `leasing`, or `maintenance`.
+Omitting it on creation defaults to Active; omitting it on update preserves the current status. Passing
+`archived` is rejected. Attempting an operational status update on an archived property returns a conflict;
+use the archive/reactivate endpoints to manage archived records.

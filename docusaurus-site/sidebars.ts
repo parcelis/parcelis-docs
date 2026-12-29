@@ -76,6 +76,7 @@ const sidebars: SidebarsConfig = {
             "Platform User Guide/navigation-and-preferences/sidebar",
             "Platform User Guide/navigation-and-preferences/profile",
             "Platform User Guide/navigation-and-preferences/organization-settings",
+            "Platform User Guide/navigation-and-preferences/leasing-settings",
             "Platform User Guide/navigation-and-preferences/email-settings",
             "Platform User Guide/navigation-and-preferences/users",
             "Platform User Guide/navigation-and-preferences/notifications",
@@ -98,6 +99,7 @@ const sidebars: SidebarsConfig = {
         "Deployment/deploy-with-docker-compose",
         "Deployment/deploy-with-docker-compose-single-image",
         "Deployment/upgrade-postgresql",
+        "Deployment/backup-and-recovery",
         "Deployment/email-configuration",
         "Deployment/installation-identity",
         "Deployment/status-monitor",
@@ -128,6 +130,7 @@ const sidebars: SidebarsConfig = {
       "items": [
         "API Reference/api-authentication",
         "API Reference/outbound-webhooks",
+        "API Reference/tenant-re-rental-status",
         ...apiSidebar
       ]
     }

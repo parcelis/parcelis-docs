@@ -14,3 +14,15 @@ Parcelis derives tenant status from the tenant's lease and archive records:
 - **Archived**: The tenant record has been archived.
 
 Tenant status is separate from account status and insurance status.
+
+
+## Re-rental assessment
+
+The staff API can retain whether the organization would rent to a tenant again:
+**Yes**, **No**, or **Review**. Review requires a reason. An unset assessment means
+staff have not recorded a decision. This is separate from whether the tenant is
+currently active, returning, or archived, and it does not automatically block a lease.
+
+The assessment records its last change author and time. Tenant-screen controls
+are tracked separately. See the [staff API contract](../../API%20Reference/tenant-re-rental-status.md)
+for reading and updating assessments.

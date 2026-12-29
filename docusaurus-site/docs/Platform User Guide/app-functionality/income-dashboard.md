@@ -33,6 +33,12 @@ tenant scope; clearing property and unit filters keeps that restriction and its 
 
 ## Manual Invoices
 
+Invoice details, editing, and payment entry use the invoice's saved currency. Currency codes
+identify amounts, and balances retain meaningful fractions, including amounts below one major
+unit. For USD, enter `12.34` to record USD 12.34. Payment and allocation validation compares exact
+minor units; amounts with excess nonzero decimal places or above the supported limit are rejected.
+Organization currency changes do not convert existing invoices or payments.
+
 Select **New Invoice** to add a charge for an existing lease. Choose the property, unit, and lease term; the linked
 tenant is filled in automatically. With Invoices Create, you can create an invoice even when
 Tenants View is denied: the tenant field displays **Unavailable**, and the invoice uses the lease's
@@ -58,9 +64,9 @@ fails, your values remain available to edit or retry, and closing still requires
 ## Manage an Invoice
 
 Select an invoice identifier to open its details. The property rail groups invoices by property and unit, making it
-easy to move between related invoices.
+easy to move between related invoices. On narrow screens, invoice actions (**Preview PDF**, **Send reminder**, **Waive late fee**, **Record payment** or **Add payment**, **Add note**, **Edit invoice**, and **Delete**) are grouped inside **Actions**.
 
-Use **Edit invoice** to change the due date or charge lines. You can add and remove charge lines, but an invoice
+Voided invoices cannot be edited. For other invoices, use **Edit invoice** to change the due date or charge lines. You can add and remove charge lines, but an invoice
 always requires at least one line. The edit form shows the existing paid amount and balance so you can review the
 effect of the changes before saving. If an increase leaves a previously paid invoice with a balance, its paid
 settlement details are cleared; recorded payments and their history remain intact. Edits that leave the invoice fully
@@ -69,11 +75,18 @@ paid preserve its settlement details. The total cannot be reduced below the amou
 Use **Record payment** to add the first payment, or **Add payment** when the invoice already has a payment. A fully
 paid invoice is marked **PAID**; invoices with a remaining balance are shown as open, overdue, or partially paid as
 appropriate. Select **E-Check** to record an electronic check payment you have already received.
-Use **Add note** to attach internal notes to the invoice. **Delete** permanently removes an invoice and
+Use **Add note** to attach internal notes to the invoice. Adding, editing, or deleting a note records
+an entry in **Invoice history** with the note ID, acting user, and timestamp. History refreshes after a successful
+note change and remains after the note is deleted. Activity metadata does not store copies of the note text.
+**Delete** permanently removes an invoice and
 its charge lines. Delete is disabled for invoices with payment history, including invoices whose
-payments have all been reversed. Hover over **Delete** or move keyboard focus to the button
-to see a tooltip explaining why deletion is unavailable. Reversing a payment preserves its history and does not make
+payments have all been reversed. A visible message beside the invoice actions (or inside the **Actions** menu on narrow screens) explains why deletion is unavailable.
+Reversing a payment preserves its history and does not make
 the invoice eligible for deletion.
+
+During an upgrade, reconciliation adds missing legacy payment entries when an invoice's recorded paid total exceeds
+its unreversed payment history. Existing payment records, including reversed entries, are preserved. Void invoices
+are excluded from reconciliation.
 
 To correct a recorded payment, use **Reverse payment** in the invoice's **Payment activity** section, enter a reason,
 and confirm. This action requires invoice deletion permission. The original payment remains visible with the reversal
