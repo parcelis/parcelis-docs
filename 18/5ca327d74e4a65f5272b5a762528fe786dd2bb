@@ -1,0 +1,19 @@
+docusaurus-site/docs/Deployment/deploy-with-docker.md
+  s_92416a8e2d057b::t_1f4d92845f2a8e 180-182
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "185ca327d74e4a65f5272b5a762528fe786dd2bb",
+  "prompts": {},
+  "sessions": {
+    "s_92416a8e2d057b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c564-6eba-7902-bd04-093f1109a195",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "scoobs-mystery-bytes <15992407+scoobs-mystery-bytes@users.noreply.github.com>"
+    }
+  }
+}
