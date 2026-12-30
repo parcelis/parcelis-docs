@@ -177,6 +177,9 @@ Feature flags control which optional features are available. Unset flags default
 | Variable                            | Default | Description                                                                                                                          |
 | ----------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `FEATURE_FLAG_APPLICATIONS_ENABLED` | `false` | Enables application navigation, pages, templates, sent requests, status management, application notes, and role permission controls. |
+| `FEATURE_FLAG_PORTAL_ENABLED` | `false` | Enables the beta tenant portal at `/portal`. |
+
+To enable the beta tenant portal, set `FEATURE_FLAG_PORTAL_ENABLED="true"` in the deployment environment and restart the web process or recreate the container. For the single-image Compose deployment, use `.env.single-image`. The supplied production Compose file passes this variable to `app-service`; add the same mapping to older or custom Compose files. When disabled, portal pages return 404.
 
 To enable applications, add this to `.env` for local development or `.env.production` for Docker Compose:
 
