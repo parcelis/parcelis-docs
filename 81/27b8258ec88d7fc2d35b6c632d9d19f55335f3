@@ -1,0 +1,19 @@
+"docusaurus-site/docs/For contributors/commit-conventions.md"
+  s_4f79c06c83d536::t_63367aa131fe0d 52-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8127b8258ec88d7fc2d35b6c632d9d19f55335f3",
+  "prompts": {},
+  "sessions": {
+    "s_4f79c06c83d536": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c30c-ddc6-74f2-a49c-6cd16c54a225",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "scoobs-mystery-bytes <15992407+scoobs-mystery-bytes@users.noreply.github.com>"
+    }
+  }
+}
