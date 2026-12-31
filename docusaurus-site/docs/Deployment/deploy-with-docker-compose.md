@@ -73,6 +73,10 @@ Sign-ins use NextAuth JWT sessions with a seven-day rolling expiry and no inacti
 :::warning
 If you are planning to run Parcelis in a production environment, update the values in the secrets, authentication, and transactional email sections of `.env.production` before you go live. Use strong, unique values for the database, MinIO, SMTP, and authentication settings so only you can access the platform services.
 :::
+If you previously set `NEXT_PUBLIC_BRAND_LOGO_URL` or `NEXT_PUBLIC_DARK_BRAND_LOGO_URL`, you can remove
+them from your environment and web build arguments. The mobile navigation button uses the bundled Parcelis
+logo. Organization avatars are unaffected.
+
 ## Configure transactional email
 
 Password reset links use the SMTP values in `.env.production` until an organization has saved its own SMTP configuration. Set `EMAIL_FROM`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, and `SMTP_PASSWORD` for this fallback configuration. `SMTP_SECURE` must be `true` or `false`; use `true` for implicit TLS (commonly port 465). Organization administrators can reset their saved SMTP configuration in Settings → Organization → Email to return to these deployment settings. See [Email configuration](email-configuration.md) for the full `.env` reference.
