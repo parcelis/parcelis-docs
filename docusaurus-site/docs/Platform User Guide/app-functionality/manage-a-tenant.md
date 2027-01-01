@@ -39,8 +39,7 @@ You can also update the emergency contact from the tenant drawer.
 ## Add Notes
 
 Select **Actions → Add Notes** in the tenant detail header to open the Notes drawer and store internal operating context.
-Tenant notes can contain up to 5,000 characters. The drawer also includes a **Files** tab; file attachments are
-not available yet. Use a note's vertical actions menu to edit or delete it.
+Tenant notes can contain up to 5,000 characters. Use a note's vertical actions menu to edit or delete it.
 
 ## Archive and Unarchive
 

@@ -31,8 +31,8 @@ Use the trash action on a unit card to remove a unit from the property. Parcelis
 ## Add Notes
 
 Use **Actions → Add Note** in the property detail header to open the Notes drawer. Add internal property context such as ownership
-preferences, access details, renewal reminders, or property-specific instructions. The drawer also includes a
-**Files** tab; file attachments are not available yet. Use a note's vertical actions menu to edit or delete it.
+preferences, access details, renewal reminders, or property-specific instructions. Use a note's vertical actions
+menu to edit or delete it.
 
 Adding, editing, or deleting a property note records an activity event with the property name, acting user,
 time, and note ID. Deleting a note keeps its activity history. These events track the operation without

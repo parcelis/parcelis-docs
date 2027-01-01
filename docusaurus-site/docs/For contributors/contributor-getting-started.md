@@ -117,6 +117,8 @@ administrator membership.
 
 Use `pnpm db:seed:demo` only on local or dedicated demo databases because it can overwrite or
 delete existing sample records. Setting `SEED_DEMO_DATA=true` also enables demo seeding.
+The sample Hawthorne Flats leases include generated rent charges for the current month so the
+Portfolio Rent Roll has data on a fresh demo install.
 
 To use `admin@parcelis.dev` on your local database, set `ENVIRONMENT=development` and
 `SEED_ADMIN_EMAIL=admin@parcelis.dev` in `.env`, then run `pnpm db:seed`. The seed falls back to
