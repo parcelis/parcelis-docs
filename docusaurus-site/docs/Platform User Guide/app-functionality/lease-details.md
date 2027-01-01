@@ -40,10 +40,12 @@ It lists finalization, successful activations and expirations,
 plus transition failures that need attention. **Lease started** shows the effective lease start date, including
 leases that become active immediately when created or finalized. The event timestamp records when activation
 was logged; it can differ from the start date. Existing active or notice leases without an activation log
-show their start date and **Log timestamp unavailable**. If
-activation or expiration failed, a user with **Leases → Edit** can choose **Retry activation** or **Retry expiration**
-from **Actions** once the start date has arrived or the end date has passed, respectively. Reconciliation also keeps
-retrying eligible leases automatically.
+show their start date and **Log timestamp unavailable**.
+
+Users with **Leases → Edit** can choose **Actions → Retry activation** for a scheduled lease whose start date
+has arrived. If it has already passed its fixed end date, the retry closes it without taking occupancy.
+**Retry expiration** is available for active or on-notice fixed-term leases past their last day that are
+set to end. The worker also retries eligible transitions automatically.
 
 The metric cards show the monthly rent and the rent due day. If no rent due date is available, Parcelis shows
 **Not set**.
@@ -68,6 +70,19 @@ For a shared lease, each tenant card also lists the other **Co-tenants**. Select
 their tenant profile. The tenant lease record drawer shows everyone assigned to the selected lease,
 including the tenant whose record is open. These lists reflect the lease's saved tenant assignments.
 Single-tenant cards do not show a co-tenant list.
+
+## Correct a Recorded Lease End
+
+Before the recorded end passes, open **Actions → Terminate** again and enter the corrected last day and reason.
+Review the effect on the unit and invoices before confirming. The unit must be available through the new end date.
+Resolve a linked renewal or pending amendment if it blocks the change.
+
+Voiding or restoring rent invoices requires **Invoices → Edit**. Creating missing rent invoices requires
+**Invoices → Create**. When restoring a previously voided rent invoice, Parcelis verifies that its saved due date
+matches the rent schedule. The original final-period charge stays at its saved amount. Review billing if the
+correction adds days to that period.
+
+To record the first end date or cancel before move-in, see [Terminate a lease](./lease-dashboard.md#terminate-a-lease).
 
 ## Renew a Lease
 
@@ -112,7 +127,8 @@ reason, enter the reason before finalizing.
 
 ## Amend a Finalized Lease
 
-Choose **Edit Lease** to revise rent, the due day, or the end date of a fixed term. Choose
+Choose **Edit Lease** to revise rent, the due day, or the contractual end date of a fixed term.
+Use [Terminate](#correct-a-recorded-lease-end) to correct an end you have already recorded. Choose
 **Actions → Edit Tenants** to update the roster. The security deposit total stays fixed.
 
 1. Choose the lease start date or the first day of a future billing month in the organization's time zone.
