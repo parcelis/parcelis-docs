@@ -14,11 +14,7 @@ archived rows, then use **Unarchive** to restore a lease. Archived records are e
 
 ## Add a Lease
 
-Rent, deposits, and resident allocations show the applicable currency and accept major units.
-For USD, enter `1200.50` for USD 1,200.50. Extra nonzero decimal places and amounts above the
-supported limit are rejected. A saved lease retains its currency when resumed or reviewed;
-an unsaved organization currency selection does not change its amounts. Saving monetary data
-permanently locks the organization's currency. No exchange-rate conversion is applied.
+Enter rent, deposits, and resident amounts in US dollars. For example, enter `1200.50` for $1,200.50.
 
 1. Select **Lease** in the page header.
 2. Choose an available property unit. Parcelis immediately creates a draft lease, which is also visible on the
