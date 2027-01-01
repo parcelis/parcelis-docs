@@ -37,6 +37,9 @@ Use the property drawer when onboarding a new property.
 10. Complete the unit cards for the spaces you want to track. You can remove the blank card to save a property with zero units.
 11. Select **Create Property** to save the property and upload the selected image.
 
+On a phone, open **Actions** in the drawer footer to select **Cancel**. On the **Unit Details** step,
+the menu also offers **Back**. The primary action stays visible.
+
 ## Notes
 
 - State fields are stored as two-letter uppercase regions.

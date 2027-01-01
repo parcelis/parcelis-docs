@@ -40,6 +40,8 @@ Use the Income dashboard's filters to change or clear the unit selection.
 
 On a unit page, select **Edit Unit**. Parcelis opens the property drawer directly on the selected unit's expanded **Unit Details** card. Update the unit fields, then select **Save** to apply the changes.
 
+On a phone, open **Actions** in the **Unit Details** footer to select **Back** or **Cancel**.
+
 ## Notes
 
 Select **Actions → Add Notes** in the page header to open the Notes drawer. Add internal unit context such as access
