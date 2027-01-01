@@ -64,11 +64,15 @@ transaction as the account change. It uses the account's default organization fo
 organization membership when no default is set. An administrator must add accounts without an organization
 to one before those users can change their sign-in email or change or reset their password.
 
+New Redis jobs carry a reference to the PostgreSQL outbox event. The worker reads the email content and action link from PostgreSQL when it processes the job. The jobs dashboard and failed-event responses omit action links. Worker delivery errors record the failure category without storing the SMTP server's reply, which can contain message content.
+
+Stop all old workers before starting the updated workers. The new worker rewrites older jobs when they are picked up or recovered. Completed and failed jobs retained from before the upgrade may still contain their original data in Redis. Treat that queue history and any Redis backups taken before the upgrade as sensitive.
+
 ```mermaid
 flowchart LR
     A["Account email requested or security change completed"] --> B["PostgreSQL saves<br/>account change or token + email work"]
     B -->|"When due"| C["Dispatcher"]
-    C --> D["Redis job<br/>with stable ID"]
+    C --> D["Redis job<br/>with outbox reference"]
     D --> E["Email worker"]
     E --> F["SMTP provider"]
     F -->|"Accepted"| G["Mark sent"]
@@ -83,7 +87,7 @@ flowchart LR
 
 The worker renders account verification, password-reset links, and account security notices with Parcelis email templates before sending them. Older queued notifications with a plain-text body remain deliverable. The worker makes up to three delivery attempts. Temporary SMTP and database failures are retried with exponential backoff; permanent SMTP failures and invalid email settings stop immediately. The delivery record tracks attempts and ends as `sent` or `failed`.
 
-Deploy the updated worker before the API. Older workers reject queued messages that use the new password-change notice template.
+Deploy the updated worker before the API so the worker can read reference-only jobs and render account security notices.
 
 Recovery avoids adding another queued job when the original still exists. Email delivery is nevertheless **at least once**: if an SMTP server accepts an email immediately before the worker loses its progress record, a recovered job can send that email again. Parcelis cannot guarantee exactly one email across an SMTP and Redis failure.
 
