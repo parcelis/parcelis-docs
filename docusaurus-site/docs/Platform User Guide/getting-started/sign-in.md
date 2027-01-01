@@ -8,6 +8,9 @@ Parcelis requires an account before you can access the workspace.
 2. Enter your email address and password.
 3. Select **Sign in**.
 
+If the sign-in page displays public demo credentials, use the listed email and password to explore
+the demo. The public demo account cannot change its password from **My Account** or **My Profile**.
+
 If sign-in is temporarily unavailable, the login page shows an error and keeps the form open. Contact your
 administrator so they can check the authentication service configuration.
 
