@@ -1,0 +1,21 @@
+"docusaurus-site/docs/For contributors/bug-reproduction.md"
+  s_5df2b714f1b3f8::t_e0ecde749075ac 1-18
+docusaurus-site/sidebars.ts
+  s_5df2b714f1b3f8::t_e0ecde749075ac 121
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6101370ac1de368c7e4e9f4e089d335de449f13a",
+  "prompts": {},
+  "sessions": {
+    "s_5df2b714f1b3f8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cf95-9f97-70a1-b41d-36b371464cd8",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "scoobs-mystery-bytes <15992407+scoobs-mystery-bytes@users.noreply.github.com>"
+    }
+  }
+}
