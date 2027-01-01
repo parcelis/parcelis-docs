@@ -118,6 +118,7 @@ const sidebars: SidebarsConfig = {
         "For contributors/database-erd",
         "For contributors/lease-rent-schedule",
         "For contributors/end-to-end-testing",
+        "For contributors/bug-reproduction",
         "For contributors/commit-conventions"
       ]
     },
