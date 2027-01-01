@@ -8,6 +8,9 @@ Organization links retain the `/o/<organization-slug>` prefix. The previous orga
 Settings uses a shared panel with grouped navigation beside the current section. On smaller screens, use the
 **Settings section** selector to switch sections. Available sections follow your permissions.
 
+On mobile, tap the Parcelis logo beside **Portfolio** to open the main navigation from **Email** or **Installation**.
+Tap **Portfolio** to return to the dashboard.
+
 Organization administrators can update the organization name, address, phone number, contact email address, and URL slug. Saving a new
 slug updates the organization URL; use the new URL for subsequent navigation.
 
