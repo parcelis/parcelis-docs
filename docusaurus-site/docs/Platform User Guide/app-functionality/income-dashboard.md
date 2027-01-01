@@ -64,7 +64,14 @@ fails, your values remain available to edit or retry, and closing still requires
 ## Manage an Invoice
 
 Select an invoice identifier to open its details. The property rail groups invoices by property and unit, making it
-easy to move between related invoices. On narrow screens, invoice actions (**Preview PDF**, **Send reminder**, **Waive late fee**, **Record payment** or **Add payment**, **Add note**, **Edit invoice**, and **Delete**) are grouped inside **Actions**.
+easy to move between related invoices.
+
+Use the **Property, unit, or invoice** search field to find related invoices by property name, unit name, or invoice
+number. Matches appear under their property and unit. Select **Clear invoice search** to return to the previous
+expanded or collapsed groups.
+
+Select **Preview PDF**, labeled **PDF** on smaller screens, to open the invoice PDF. Use **Actions** to record a
+payment, add notes, or delete an invoice. On smaller screens, **Edit Invoice** is in **Actions**.
 
 Voided invoices cannot be edited. For other invoices, use **Edit invoice** to change the due date or charge lines. You can add and remove charge lines, but an invoice
 always requires at least one line. The edit form shows the existing paid amount and balance so you can review the
@@ -80,7 +87,7 @@ an entry in **Invoice history** with the note ID, acting user, and timestamp. Hi
 note change and remains after the note is deleted. Activity metadata does not store copies of the note text.
 **Delete** permanently removes an invoice and
 its charge lines. Delete is disabled for invoices with payment history, including invoices whose
-payments have all been reversed. A visible message beside the invoice actions (or inside the **Actions** menu on narrow screens) explains why deletion is unavailable.
+payments have all been reversed. Hover over, focus, or tap the disabled **Delete** action to see why.
 Reversing a payment preserves its history and does not make
 the invoice eligible for deletion.
 
