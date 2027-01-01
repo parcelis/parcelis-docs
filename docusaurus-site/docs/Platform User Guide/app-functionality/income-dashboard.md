@@ -61,6 +61,9 @@ one returned to its initial values, closes without a warning.
 The drawer stays open while invoice creation is in progress. A successful save closes and clears it; if creation
 fails, your values remain available to edit or retry, and closing still requires confirmation.
 
+Enter receipts in **Already paid outside Parcelis** when creating a manual invoice. To record the actual
+payment date and method, save the invoice first and use **Record payment**.
+
 ## Manage an Invoice
 
 Select an invoice identifier to open its details. The property rail groups invoices by property and unit, making it
@@ -72,7 +75,9 @@ effect of the changes before saving. If an increase leaves a previously paid inv
 settlement details are cleared; recorded payments and their history remain intact. Edits that leave the invoice fully
 paid preserve its settlement details. The total cannot be reduced below the amount already paid.
 
-Use **Record payment** to add the first payment, or **Add payment** when the invoice already has a payment. A fully
+Use **Record payment** to add the first payment, or **Add payment** when the invoice already has a payment.
+You can record a partial receipt for money already received outside Parcelis even when the organization or lease
+requires new payments to cover the full remaining balance. A fully
 paid invoice is marked **PAID**; invoices with a remaining balance are shown as open, overdue, or partially paid as
 appropriate. Select **E-Check** to record an electronic check payment you have already received.
 Use **Add note** to attach internal notes to the invoice. Adding, editing, or deleting a note records
